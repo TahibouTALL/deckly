@@ -9,6 +9,7 @@ import { renderDraw } from './elements/draw.js';
 import { packSvg, lib } from './library.js';
 import { sanitizeHtml, escapeHtml as esc, safeColor, safeFont, safeSrc } from './sanitize.js';
 
+let clipSeq = 0;
 export function bgCss(bg) {
   if (!bg) return 'background:#fff';
   if (bg.type === 'gradient') return `background:${safeColor(bg.value, '#fff')}`;
@@ -114,19 +115,20 @@ export function innerHtml(el) {
     case 'logo': { const it = packs.logos[el.name] || el.data; return it ? iconifySvg(it) : ''; }
     case 'svg': return el.data ? iconifySvg(el.data) : '';
     case 'image': {
-      const cid = 'c' + el.id;
+      const cid = 'c' + el.id + '-' + (++clipSeq); // unique per drawing: the same slide is drawn in the canvas and in the thumbnails
       const frame = el.frame || 'rect';
       const r = frame === 'rect' && el.radius ? +el.radius : 0;
       const spec = frameSpec(frame);
       const flip = `${el.flipX ? `translate(${el.w} 0) scale(-1 1)` : ''} ${el.flipY ? `translate(0 ${el.h}) scale(1 -1)` : ''}`.trim();
       const fx = el.focusX ?? 50, fy = el.focusY ?? 50;
       const par = `x${fx <= 25 ? 'Min' : fx >= 75 ? 'Max' : 'Mid'}Y${fy <= 25 ? 'Min' : fy >= 75 ? 'Max' : 'Mid'} slice`;
-      const clip = spec.clip ? `<defs><clipPath id="${cid}" clipPathUnits="objectBoundingBox"><g transform="scale(.01)">${spec.clip}</g></clipPath></defs>` : r ? `<defs><clipPath id="${cid}"><rect width="${el.w}" height="${el.h}" rx="${(r / 100) * Math.min(el.w, el.h)}"/></clipPath></defs>` : '';
+      const clip = spec.clip ? `<defs><clipPath id="${cid}" clipPathUnits="objectBoundingBox" transform="scale(.01)">${spec.clip}</clipPath></defs>` : r ? `<defs><clipPath id="${cid}"><rect width="${el.w}" height="${el.h}" rx="${(r / 100) * Math.min(el.w, el.h)}"/></clipPath></defs>` : '';
       const useClip = spec.clip || r ? `clip-path="url(#${cid})"` : '';
       const [ix, iy, iw, ih] = spec.inset;
       const img = `<image href="${safeSrc(el.src)}" x="${(ix / 100) * el.w}" y="${(iy / 100) * el.h}" width="${(iw / 100) * el.w}" height="${(ih / 100) * el.h}" preserveAspectRatio="${par}" ${flip ? `transform="${flip}"` : ''}/>`;
       const over = spec.over ? `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;pointer-events:none${spec.under ? ';z-index:0' : ''}">${spec.over.replace(/#1E1F2B/g, safeColor(el.frameColor, '#1E1F2B'))}</svg>` : '';
-      const main = `<svg viewBox="0 0 ${el.w} ${el.h}" preserveAspectRatio="none" style="filter:${filterCss(el.filters)};position:relative;z-index:1">${clip}<g ${useClip}>${img}</g></svg>`;
+      const alt = el.alt ? ` role="img" aria-label="${String(el.alt).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch])}"` : '';
+      const main = `<svg viewBox="0 0 ${el.w} ${el.h}" preserveAspectRatio="none"${alt} style="filter:${filterCss(el.filters)};position:relative;z-index:1">${clip}<g ${useClip}>${img}</g></svg>`;
       return spec.under ? over + main : main + over;
     }
   }

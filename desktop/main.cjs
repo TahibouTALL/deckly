@@ -1,5 +1,6 @@
-// Deckly desktop app (Electron): opens the editor in its own window, handles updates, .dkly files and the Claude connector.
-const { app, BrowserWindow, protocol, net, ipcMain, shell, dialog, session } = require('electron');
+// Deckly desktop app (Electron): opens the editor in its own window, handles updates, .dkly files, the Claude connector
+// and "Create with AI" (the person's own API key, kept encrypted here and never given to the page).
+const { app, BrowserWindow, protocol, net, ipcMain, shell, dialog, session, safeStorage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -212,3 +213,64 @@ ipcMain.handle('connector:writeFile', (_e, where, base64, ext, title) => {
     return alt;
   }
 });
+
+// ---------- Create with AI ----------
+// The page sends the request; this process adds the key (encrypted with Windows' own protection, safeStorage)
+// and calls the provider, or the Deckly server the person chose. The shared code is app/js/ai-core.mjs.
+const aiCorePath = () => (app.isPackaged ? path.join(process.resourcesPath, 'app.asar.unpacked', 'app', 'js', 'ai-core.mjs') : path.join(APP_DIR, 'js', 'ai-core.mjs'));
+let aiCore = null;
+const core = () => (aiCore ||= import(pathToFileURL(aiCorePath()).href));
+const aiCfg = () => readSettings().ai || {};
+function aiKey(c = aiCfg()) {
+  if (!c.keyEnc) return '';
+  try { const buf = Buffer.from(c.keyEnc, 'base64'); return c.keyPlain ? buf.toString('utf8') : safeStorage.decryptString(buf); } catch { return ''; }
+}
+const publicAi = (c = aiCfg()) => { const k = aiKey(c); return { mode: c.mode || 'own', provider: c.provider || 'anthropic', model: c.model || '', baseUrl: c.baseUrl || '', serverUrl: c.serverUrl || '', code: c.code ? '••••' : '', hasCode: !!c.code, hasKey: !!k, keyTail: k ? k.slice(-4) : '', encrypted: !c.keyPlain }; };
+const okUrl = (u) => !u || /^https?:\/\/[^\s]+$/i.test(String(u));
+ipcMain.handle('ai:info', () => publicAi());
+ipcMain.handle('ai:save', (_e, patch = {}) => {
+  const c = { ...aiCfg() };
+  for (const k of ['mode', 'provider', 'model', 'baseUrl', 'serverUrl']) if (typeof patch[k] === 'string') c[k] = patch[k].trim().slice(0, 300);
+  if (!['own', 'server'].includes(c.mode)) c.mode = 'own';
+  if (!okUrl(c.baseUrl) || !okUrl(c.serverUrl)) return { ok: false, error: 'bad-url' };
+  if (typeof patch.code === 'string') c.code = patch.code.trim().slice(0, 200);
+  if (typeof patch.key === 'string') {
+    const key = patch.key.trim();
+    if (!key) { delete c.keyEnc; delete c.keyPlain; }
+    else if (safeStorage.isEncryptionAvailable()) { c.keyEnc = safeStorage.encryptString(key).toString('base64'); delete c.keyPlain; }
+    else { c.keyEnc = Buffer.from(key, 'utf8').toString('base64'); c.keyPlain = true; }
+  }
+  writeSettings({ ...readSettings(), ai: c });
+  return { ok: true, info: publicAi(c) };
+});
+// lists the models the key can use; `draft` = settings typed but not saved yet (its key, if any, is used once)
+ipcMain.handle('ai:test', async (_e, draft = {}) => {
+  const c = { ...aiCfg(), ...draft };
+  try {
+    const { listModels, pickModel } = await core();
+    if (c.mode === 'server') {
+      const r = await fetch(new URL('/api/ai', c.serverUrl).href, { signal: AbortSignal.timeout(20000) }).then((x) => x.json());
+      return { ok: !!r.enabled, server: r, error: r.enabled ? null : 'The AI is not set up on this server.' };
+    }
+    const cfg = { provider: c.provider || 'anthropic', key: draft.key || aiKey(), baseUrl: c.baseUrl, model: c.model };
+    const models = await listModels(cfg);
+    return { ok: true, models, picked: pickModel(cfg.provider, models, cfg.model) };
+  } catch (e) { return { ok: false, error: String(e?.message || e), code: e?.code }; }
+});
+const aiJobs = new Map();
+ipcMain.handle('ai:generate', async (_e, id, req = {}) => {
+  const c = aiCfg(), ctl = new AbortController(); aiJobs.set(id, ctl);
+  try {
+    if (c.mode === 'server') {
+      if (!c.serverUrl) return { ok: false, error: 'Give the address of the Deckly server in the AI settings.', code: 'config' };
+      const res = await fetch(new URL('/api/ai', c.serverUrl).href, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...req, code: c.code || '' }), signal: AbortSignal.any([ctl.signal, AbortSignal.timeout(300000)]) });
+      const r = await res.json().catch(() => ({}));
+      return res.ok && r.deck ? { ok: true, deck: r.deck } : { ok: false, error: r.error || `Server error ${res.status}`, code: r.code };
+    }
+    const { generateDeck } = await core();
+    const deck = await generateDeck({ provider: c.provider || 'anthropic', key: aiKey(c), model: c.model, baseUrl: c.baseUrl }, req, { signal: ctl.signal });
+    return { ok: true, deck };
+  } catch (e) { return { ok: false, error: ctl.signal.aborted ? 'Cancelled' : String(e?.message || e), code: ctl.signal.aborted ? 'cancelled' : e?.code }; }
+  finally { aiJobs.delete(id); }
+});
+ipcMain.handle('ai:cancel', (_e, id) => { aiJobs.get(id)?.abort(); });

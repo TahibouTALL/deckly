@@ -38,7 +38,9 @@
       "desktop/mcp.cjs"
     ],
     "asarUnpack": [
-      "desktop/mcp.cjs"
+      "desktop/mcp.cjs",
+      "app/js/ai-core.mjs",
+      "app/js/kb/knowledge.mjs", "app/js/kb/humanize.mjs"
     ],
     "win": {
       "target": [

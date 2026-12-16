@@ -121,8 +121,8 @@ async function fontsReady(node) {
   const fams = new Set([...node.querySelectorAll('[style*="font-family"]')].map((n) => n.style.fontFamily).filter(Boolean));
   await Promise.all([...fams].map((f) => document.fonts.load(`700 20px ${f}`).catch(() => {})));
 }
-export async function renderPng(slide, scale = 1, transparent = false, jpeg = 0) {
-  const D = state.doc;
+export async function renderPng(slide, scale = 1, transparent = false, jpeg = 0, doc = state.doc) {
+  const D = doc;
   const host = document.createElement('div');
   host.style.cssText = `position:fixed;left:-${D.w + 100}px;top:0;width:${D.w}px;height:${D.h}px;`;
   const n = slideNode(slide, D); if (transparent) n.style.background = 'transparent';
@@ -198,7 +198,7 @@ export async function exportPptx(scale = 2, asBase64 = false) {
             else ps.addShape(pptx.ShapeType[st], opts);
           } else {
             const data = await elementPng(el);
-            if (data) ps.addImage({ data, ...box });
+            if (data) ps.addImage({ data, ...box, ...(el.alt ? { altText: el.alt } : {}) });
           }
         } catch (err) { console.warn('pptx element', el.type, err); const data = await elementPng(el); if (data) ps.addImage({ data, ...box }); }
       }

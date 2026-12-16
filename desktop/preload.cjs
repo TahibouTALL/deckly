@@ -1,4 +1,4 @@
-// Gives the page a small, safe bridge to the desktop features: updates, .dkly files and the Claude connector.
+// Gives the page a small, safe bridge to the desktop features: updates, .dkly files, the Claude connector and the AI.
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('decklyDesktop', {
@@ -20,5 +20,13 @@ contextBridge.exposeInMainWorld('decklyDesktop', {
     onCall: (fn) => ipcRenderer.on('mcp:call', (_e, call) => fn(call)),
     reply: (id, result) => ipcRenderer.send('mcp:result', id, result),
     writeFile: (where, base64, ext, title) => ipcRenderer.invoke('connector:writeFile', where, base64, ext, title),
+  },
+  // Create with AI: the key stays in the main process
+  ai: {
+    info: () => ipcRenderer.invoke('ai:info'),
+    save: (patch) => ipcRenderer.invoke('ai:save', patch),
+    test: (draft) => ipcRenderer.invoke('ai:test', draft),
+    generate: (id, req) => ipcRenderer.invoke('ai:generate', id, req),
+    cancel: (id) => ipcRenderer.invoke('ai:cancel', id),
   },
 });

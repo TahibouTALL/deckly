@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org https://api.iconify.design; font-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://huggingface.co https://*.huggingface.co https://*.hf.co https://imgs.search.brave.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org https://api.iconify.design https://api.openverse.org https://api.pexels.com https://images.pexels.com https://api.unsplash.com https://images.unsplash.com https://pixabay.com https://cdn.pixabay.com https://api.anthropic.com https://generativelanguage.googleapis.com https://api.openai.com; font-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>Deckly</title>
 <link rel="icon" href="assets/brand/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
@@ -25,6 +25,7 @@
   <div class="home-hero">
     <h1>What will you present today?</h1>
     <p>Pick a size to start from scratch, or open a ready-made template.</p>
+    <button class="btn primary ai-hero" id="homeAi"><i data-ic="sparkles"></i>Create with AI</button>
     <div class="size-cards" id="sizeCards"></div>
   </div>
   <div class="home-section">
@@ -60,6 +61,8 @@
         <button data-act="versions"><i data-ic="history"></i><span>Version history…</span></button>
         <button data-act="save-template"><i data-ic="bookmark-plus"></i><span>Save as my template…</span></button>
         <hr>
+        <button data-act="ai"><i data-ic="sparkles"></i><span>Create with AI…</span><small>A presentation or new slides from a short request</small></button>
+        <button data-act="ai-settings"><i data-ic="settings"></i><span>AI settings…</span></button>
         <button data-act="claude" class="desktop-only hidden"><i data-ic="plug-zap"></i><span>Connect Claude…</span><small>Let Claude create and edit your presentations</small></button>
         <button data-act="credits"><i data-ic="badge-info"></i><span>Credits &amp; licences</span></button>
         <button data-act="language"><i data-ic="languages"></i><span>Language</span></button>
@@ -75,6 +78,7 @@
     <input class="title-input" id="titleInput" spellcheck="false" aria-label="Title">
     <div class="tb-spacer"></div>
     <div class="net-pill" id="netPill"></div>
+    <button class="btn ghost" id="aiBtn" title="Create with AI"><i data-ic="sparkles"></i>AI</button>
     <button class="btn ghost" id="downloadBtn"><i data-ic="download"></i>Export</button>
     <button class="btn primary" id="presentBtn"><i data-ic="play"></i>Present</button>
   </header>

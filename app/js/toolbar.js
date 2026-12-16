@@ -80,7 +80,7 @@ function render() {
     } else if (el.type === 'image') {
       const st = !!el.sticker, dev = (el.frame || '').startsWith('device:');
       h = `<div class="grp">${st ? '' : btn('replace', 'replace', 'Replace photo', false, 'Replace')}${btn('filters', 'sliders-horizontal', 'Adjust', false, 'Adjust')}${st ? '' : btn('frame', 'crop', 'Frame', false, 'Frame')}${st ? '' : btn('focus', 'scan', 'Crop focus', false, '')}${dev ? colorBtn('framecolor', el.frameColor || '#1E1F2B', 'Device colour') : ''}</div>`
-        + `<div class="grp">${st ? '' : el.origSrc ? btn('restorebg', 'undo-2', 'Restore original', false, '') : btn('removebg', 'eraser', 'Remove background', false, 'Remove background')}${btn('flip', 'flip-horizontal-2', 'Flip', el.flipX)}${btn('flipv', 'flip-vertical-2', 'Flip vertically', el.flipY)}${st ? '' : btn('asbg', 'wallpaper', 'Set as background', false, 'Set as background')}</div>`
+        + `<div class="grp">${st ? '' : el.origSrc ? btn('restorebg', 'undo-2', 'Restore original', false, '') : btn('removebg', 'eraser', 'Remove background', false, 'Remove background')}${st ? '' : btn('upscale', 'zoom-in', 'Enlarge a small photo (×2)', false, '')}${btn('flip', 'flip-horizontal-2', 'Flip', el.flipX)}${btn('flipv', 'flip-vertical-2', 'Flip vertically', el.flipY)}${st ? '' : btn('asbg', 'wallpaper', 'Set as background', false, 'Set as background')}</div>`
         + (el.credit ? `<span class="ctx-label" title="${esc(el.credit)}">${ic('info')}</span>` : '') + common(els);
     } else if (el.type === 'table') {
       const s = el.style, cl = state.cell && state.cell.id === el.id ? el.cells[state.cell.r][state.cell.c] : null;
@@ -195,6 +195,7 @@ function runAction(a, b) {
     case 'flip': set((x) => (x.flipX = !x.flipX)); break;
     case 'flipv': set((x) => (x.flipY = !x.flipY)); break;
     case 'removebg': doRemoveBg(el, b); break;
+    case 'upscale': doUpscale(el, b); break;
     case 'restorebg': set((x) => { x.src = x.origSrc; delete x.origSrc; }); toast('Original photo restored'); break;
     case 'asbg': curSlide().bg = { type: 'image', value: el.src }; removeSel(); toast('Photo set as background'); break;
     // tables
@@ -385,11 +386,25 @@ function dataPopover(b, el) {
   }, { width: 420 });
 }
 
+async function doUpscale(el, b) {
+  if (el.placeholder) return;
+  const m = await import('./hfmodels.js');
+  const [w, h] = await m.imageSize(el.src);
+  if (Math.max(w, h) > m.UPSCALE_MAX) return toast(tr('This photo is already large enough ({w} × {h} px).', { w, h }));
+  b.disabled = true; const old = b.innerHTML; b.innerHTML = ic('loader');
+  toast(tr('Enlarging the photo… (about 30 seconds the first time)'));
+  try { const out = await m.upscale2x(el.src); el.origSrc ||= el.src; el.src = out; patchNode(el); commit(); emit('canvas'); toast(tr('Photo enlarged: {w} × {h} px', { w: w * 2, h: h * 2 })); }
+  catch (e) { console.error(e); toast('Could not enlarge the photo'); }
+  b.innerHTML = old; b.disabled = false;
+}
 async function doRemoveBg(el, b) {
   if (el.placeholder) return;
   b.disabled = true; const old = b.innerHTML; b.innerHTML = ic('loader') + tr('Removing the background…');
   try {
-    const out = await removeBackground(el.src);
+    // U²-Net for every picture; MODNet's cut (finer hair) wins when it finds the same shape: a person
+    const m = await import('./hfmodels.js').catch(() => null);
+    const [u2, mod] = await Promise.all([removeBackground(el.src), m ? m.cutPerson(el.src).catch(() => null) : null]);
+    const out = mod && (await m.sameShape(mod, u2).catch(() => 0)) >= 0.75 ? mod : u2; // people 0.81-0.91, a dish 0.54
     el.origSrc = el.src; el.src = out; patchNode(el); commit(); emit('canvas'); toast('Background removed');
   } catch (e) { console.error(e); toast('Could not remove the background'); b.innerHTML = old; b.disabled = false; }
 }

@@ -1,0 +1,3536 @@
+{
+ "icons": [
+  {
+   "word": "arch",
+   "topics": 5,
+   "examples": [
+    "Bridge Engineering Basics",
+    "History of Gothic Cathedrals",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": [
+    "archive-bold",
+    "archive-linear",
+    "archive-up-bold",
+    "archive-down-bold",
+    "search-visual-16",
+    "search-visual-20",
+    "search-visual-24",
+    "search-sparkle-16"
+   ]
+  },
+  {
+   "word": "well",
+   "topics": 4,
+   "examples": [
+    "Microfinance and Economic Development in Africa",
+    "Water Scarcity and Management",
+    "Energy Poverty and Access in Sub-Saharan Africa"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "laser",
+   "topics": 4,
+   "examples": [
+    "The Future of Quantum Computing",
+    "Fiber Optics vs Copper Cables",
+    "3D Printing in Industrial Production"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pharmacy",
+   "topics": 3,
+   "examples": [
+    "How Vaccines Work",
+    "Telemedicine: Healthcare from Home",
+    "Pharmacy Basics: Safe Use of Medicines"
+   ],
+   "candidates": [
+    "pharmacy",
+    "pharmacy-flat"
+   ]
+  },
+  {
+   "word": "steel",
+   "topics": 3,
+   "examples": [
+    "Hydrogen Economy: Promise and Reality",
+    "Bridge Engineering Basics",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lane",
+   "topics": 2,
+   "examples": [
+    "Self-Driving Cars and Computer Vision",
+    "Net Neutrality and the Open Internet"
+   ],
+   "candidates": [
+    "plane-bold",
+    "planet-bold",
+    "plane-2-bold",
+    "plane-3-bold",
+    "planet-16",
+    "planet-20",
+    "planet-24",
+    "planet-32"
+   ]
+  },
+  {
+   "word": "lung",
+   "topics": 2,
+   "examples": [
+    "AI in Healthcare Diagnostics",
+    "Air Quality in Cities: Health and Policy"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "foot",
+   "topics": 2,
+   "examples": [
+    "Understanding Type 2 Diabetes: Prevention and Care",
+    "Marathon Running Culture in Kenya and Ethiopia"
+   ],
+   "candidates": [
+    "football-bold",
+    "football-linear",
+    "footprints-bold",
+    "footprints-linear",
+    "football",
+    "footprints",
+    "football-fill"
+   ]
+  },
+  {
+   "word": "whale",
+   "topics": 2,
+   "examples": [
+    "Ocean Plastic Pollution",
+    "Exploring the Arctic and Antarctic Poles"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "frog",
+   "topics": 2,
+   "examples": [
+    "Biodiversity Loss and Conservation Strategies",
+    "The Amazon Rainforest and the Rivers of South America"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "elephant",
+   "topics": 2,
+   "examples": [
+    "Biodiversity Loss and Conservation Strategies",
+    "Sustainable Tourism in East Africa: Safaris and Communities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pesticide",
+   "topics": 2,
+   "examples": [
+    "Organic vs Conventional Farming",
+    "Beekeeping and Pollination"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "tomato",
+   "topics": 2,
+   "examples": [
+    "Organic vs Conventional Farming",
+    "Vertical Farming and Urban Agriculture"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "beam",
+   "topics": 2,
+   "examples": [
+    "Bridge Engineering Basics",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "curtain",
+   "topics": 2,
+   "examples": [
+    "Interior Design Basics for Small Apartments",
+    "The Art of Cinema: From Silent Films to Streaming"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pilgrim",
+   "topics": 2,
+   "examples": [
+    "Mali Empire and Mansa Musa: Gold of West Africa",
+    "The World's Major Religions and Interfaith Dialogue"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "giraffe",
+   "topics": 2,
+   "examples": [
+    "The Ming Dynasty and the Voyages of Zheng He",
+    "Sustainable Tourism in East Africa: Safaris and Communities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "scoreboard",
+   "topics": 2,
+   "examples": [
+    "The History and Rules of Football",
+    "Basketball Tactics and Teamwork"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "museum",
+   "topics": 2,
+   "examples": [
+    "A Journey through Western Art Movements",
+    "Preserving Intangible Heritage: Festivals and Crafts"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "trumpet",
+   "topics": 2,
+   "examples": [
+    "African Music: Rhythms from Afrobeats to Mbalax",
+    "Introduction to Classical Music and the Orchestra"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "culture",
+   "topics": 1,
+   "examples": [
+    "Corporate Mergers and Acquisitions Explained"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "government",
+   "topics": 1,
+   "examples": [
+    "Understanding Inflation and Interest Rates"
+   ],
+   "candidates": [
+    "building-government-16",
+    "building-government-20",
+    "building-government-24",
+    "building-government-32",
+    "government-building-1",
+    "government-building-1-flat"
+   ]
+  },
+  {
+   "word": "trench",
+   "topics": 1,
+   "examples": [
+    "Fiber Optics vs Copper Cables"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "switchboard",
+   "topics": 1,
+   "examples": [
+    "History of the Telephone and Mobile Networks"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "extender",
+   "topics": 1,
+   "examples": [
+    "Wi-Fi at Home: Tips for Better Coverage"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pancreas",
+   "topics": 1,
+   "examples": [
+    "Understanding Type 2 Diabetes: Prevention and Care"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "vial",
+   "topics": 1,
+   "examples": [
+    "How Vaccines Work"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "nurse",
+   "topics": 1,
+   "examples": [
+    "Hospital Digital Transformation Strategy"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "mammogram",
+   "topics": 1,
+   "examples": [
+    "Cancer Screening: Early Detection Saves Lives"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "colon",
+   "topics": 1,
+   "examples": [
+    "Cancer Screening: Early Detection Saves Lives"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pharmacist",
+   "topics": 1,
+   "examples": [
+    "Pharmacy Basics: Safe Use of Medicines"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "braille",
+   "topics": 1,
+   "examples": [
+    "Inclusive Education: Learning for Every Child"
+   ],
+   "candidates": [
+    "braille-blind",
+    "braille-blind-flat"
+   ]
+  },
+  {
+   "word": "rust",
+   "topics": 1,
+   "examples": [
+    "Chemical Reactions in Everyday Life"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "symmetry",
+   "topics": 1,
+   "examples": [
+    "Geometry and Patterns in Nature"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "experiment",
+   "topics": 1,
+   "examples": [
+    "The International Space Station: Living in Orbit"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "tiger",
+   "topics": 1,
+   "examples": [
+    "Biodiversity Loss and Conservation Strategies"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "soybean",
+   "topics": 1,
+   "examples": [
+    "Deforestation in the Amazon"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sapling",
+   "topics": 1,
+   "examples": [
+    "Deforestation in the Amazon"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "blade",
+   "topics": 1,
+   "examples": [
+    "Wind Energy: From Blade to Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "firewood",
+   "topics": 1,
+   "examples": [
+    "Energy Poverty and Access in Sub-Saharan Africa"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "geyser",
+   "topics": 1,
+   "examples": [
+    "Geothermal and Hydropower: Under-Used Giants"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "silo",
+   "topics": 1,
+   "examples": [
+    "From Seed to Harvest: How Wheat Grows"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lettuce",
+   "topics": 1,
+   "examples": [
+    "Vertical Farming and Urban Agriculture"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "comb",
+   "topics": 1,
+   "examples": [
+    "Beekeeping and Pollination"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "soy",
+   "topics": 1,
+   "examples": [
+    "The Future of Protein: Plants, Insects and Lab Meat"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "canal",
+   "topics": 1,
+   "examples": [
+    "Irrigation and Soil Health for Smallholders"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "brake",
+   "topics": 1,
+   "examples": [
+    "Road Safety for Young Drivers"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "nail",
+   "topics": 1,
+   "examples": [
+    "Building a House: From Foundation to Roof"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "saw",
+   "topics": 1,
+   "examples": [
+    "Building a House: From Foundation to Roof"
+   ],
+   "candidates": [
+    "wave-sawtooth",
+    "wave-sawtooth-bold",
+    "wave-sawtooth-fill"
+   ]
+  },
+  {
+   "word": "harness",
+   "topics": 1,
+   "examples": [
+    "Construction Site Safety Orientation"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gargoyle",
+   "topics": 1,
+   "examples": [
+    "History of Gothic Cathedrals"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "parliament",
+   "topics": 1,
+   "examples": [
+    "How a Bill Becomes Law"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "oath",
+   "topics": 1,
+   "examples": [
+    "The Criminal Trial Process"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "ankh",
+   "topics": 1,
+   "examples": [
+    "Ancient Egypt: Pyramids, Pharaohs and the Nile"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "eagle",
+   "topics": 1,
+   "examples": [
+    "The Fall of the Roman Empire"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "toga",
+   "topics": 1,
+   "examples": [
+    "The Fall of the Roman Empire"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "salt",
+   "topics": 1,
+   "examples": [
+    "Mali Empire and Mansa Musa: Gold of West Africa"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "silk",
+   "topics": 1,
+   "examples": [
+    "The Ming Dynasty and the Voyages of Zheng He"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "dragon",
+   "topics": 1,
+   "examples": [
+    "The Ming Dynasty and the Voyages of Zheng He"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pagoda",
+   "topics": 1,
+   "examples": [
+    "The Ming Dynasty and the Voyages of Zheng He"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "llama",
+   "topics": 1,
+   "examples": [
+    "Indigenous Civilizations of the Americas: Maya, Aztec and Inca"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "serpent",
+   "topics": 1,
+   "examples": [
+    "Indigenous Civilizations of the Americas: Maya, Aztec and Inca"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sandal",
+   "topics": 1,
+   "examples": [
+    "Planning a Backpacking Trip Across Southeast Asia"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lion",
+   "topics": 1,
+   "examples": [
+    "Sustainable Tourism in East Africa: Safaris and Communities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "zebra",
+   "topics": 1,
+   "examples": [
+    "Sustainable Tourism in East Africa: Safaris and Communities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "guide",
+   "topics": 1,
+   "examples": [
+    "Sustainable Tourism in East Africa: Safaris and Communities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lava",
+   "topics": 1,
+   "examples": [
+    "Volcanoes, Earthquakes and Plate Tectonics"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "ash",
+   "topics": 1,
+   "examples": [
+    "Volcanoes, Earthquakes and Plate Tectonics"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "snake",
+   "topics": 1,
+   "examples": [
+    "The Amazon Rainforest and the Rivers of South America"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "monkey",
+   "topics": 1,
+   "examples": [
+    "The Amazon Rainforest and the Rivers of South America"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sled",
+   "topics": 1,
+   "examples": [
+    "Exploring the Arctic and Antarctic Poles"
+   ],
+   "candidates": [
+    "sledgehammer-bold",
+    "sledgehammer-linear"
+   ]
+  },
+  {
+   "word": "aurora",
+   "topics": 1,
+   "examples": [
+    "Exploring the Arctic and Antarctic Poles"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "javelin",
+   "topics": 1,
+   "examples": [
+    "The Olympic Games: From Athens to Paris"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "discus",
+   "topics": 1,
+   "examples": [
+    "The Olympic Games: From Athens to Paris"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "easel",
+   "topics": 1,
+   "examples": [
+    "A Journey through Western Art Movements"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sculpture",
+   "topics": 1,
+   "examples": [
+    "A Journey through Western Art Movements"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "statue",
+   "topics": 1,
+   "examples": [
+    "A Journey through Western Art Movements"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "portrait",
+   "topics": 1,
+   "examples": [
+    "A Journey through Western Art Movements"
+   ],
+   "candidates": [
+    "ai-generate-portrait-image-spark",
+    "ai-generate-portrait-image-spark-flat"
+   ]
+  },
+  {
+   "word": "kimono",
+   "topics": 1,
+   "examples": [
+    "Japanese Culture: Tradition Meets Pop Culture"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "manga",
+   "topics": 1,
+   "examples": [
+    "Japanese Culture: Tradition Meets Pop Culture"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "baton",
+   "topics": 1,
+   "examples": [
+    "Introduction to Classical Music and the Orchestra"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "clef",
+   "topics": 1,
+   "examples": [
+    "Introduction to Classical Music and the Orchestra"
+   ],
+   "candidates": [
+    "key-bold",
+    "key-linear",
+    "key-square-bold",
+    "key-square-2-bold",
+    "person-key-20",
+    "person-key-24",
+    "person-key-32",
+    "padlock-key"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "word": "server",
+   "topics": 13,
+   "examples": [
+    "Introduction to Version Control with Git",
+    "Cloud Migration Strategy for Mid-Size Companies",
+    "DevOps and CI/CD Pipelines"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "solar panel",
+   "topics": 12,
+   "examples": [
+    "Sustainable Business Practices and ESG Strategy",
+    "Electricity and Circuits",
+    "Climate Change: The Science of Global Warming"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gavel",
+   "topics": 12,
+   "examples": [
+    "Corporate Mergers and Acquisitions Explained",
+    "Ethics and Bias in Artificial Intelligence",
+    "Privacy and Data Protection in the Age of AI"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "hard hat",
+   "topics": 12,
+   "examples": [
+    "Workplace Health, Safety and Burnout Prevention",
+    "Nuclear Power: Facts and Myths",
+    "Lean Manufacturing for Plant Teams"
+   ],
+   "candidates": [
+    "top-hat",
+    "womans-hat",
+    "cowboy-hat-face",
+    "hatching-chick"
+   ]
+  },
+  {
+   "word": "wind turbine",
+   "topics": 10,
+   "examples": [
+    "Sustainable Business Practices and ESG Strategy",
+    "Electricity and Circuits",
+    "Climate Change: The Science of Global Warming"
+   ],
+   "candidates": [
+    "wind-face",
+    "wind-chime",
+    "leaf-fluttering-in-wind",
+    "window"
+   ]
+  },
+  {
+   "word": "tablet",
+   "topics": 10,
+   "examples": [
+    "Building a Mobile App: From Idea to Launch",
+    "Data Visualization for Beginners",
+    "Cyber Safety for Kids and Teens"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "microchip",
+   "topics": 7,
+   "examples": [
+    "Career Paths in the Age of AI",
+    "How a Smartphone Works",
+    "The Future of Quantum Computing"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "forklift",
+   "topics": 6,
+   "examples": [
+    "Supply Chain Resilience After Global Disruptions",
+    "How Global Supply Chains Work",
+    "Aviation Logistics and Air Cargo"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "crane",
+   "topics": 6,
+   "examples": [
+    "Wind Energy: From Blade to Grid",
+    "How a Steel Mill Works",
+    "Bridge Engineering Basics"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "electric car",
+   "topics": 5,
+   "examples": [
+    "Sustainable Business Practices and ESG Strategy",
+    "Corporate Net-Zero Roadmap 2040",
+    "Renewable Transition: Pitch for Climate Investors"
+   ],
+   "candidates": [
+    "electric-plug",
+    "tram-car",
+    "police-car",
+    "racing-car",
+    "railway-car"
+   ]
+  },
+  {
+   "word": "coffee cup",
+   "topics": 5,
+   "examples": [
+    "Employee Engagement and Retention",
+    "Remote Work and Hybrid Team Culture",
+    "Workplace Health, Safety and Burnout Prevention"
+   ],
+   "candidates": [
+    "cup-dyn-clay",
+    "cup-dyn-color",
+    "cup-with-straw",
+    "cup-dyn-premium"
+   ]
+  },
+  {
+   "word": "drone",
+   "topics": 5,
+   "examples": [
+    "5G Networks and What They Change",
+    "Precision Agriculture with Drones and Sensors",
+    "Last-Mile Delivery: Costs and Innovations"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "watering can",
+   "topics": 5,
+   "examples": [
+    "Photosynthesis and the Energy of Plants",
+    "Organic vs Conventional Farming",
+    "Vertical Farming and Urban Agriculture"
+   ],
+   "candidates": [
+    "can-dyn-clay",
+    "can-dyn-color",
+    "can-dyn-premium",
+    "can-dyn-gradient"
+   ]
+  },
+  {
+   "word": "container",
+   "topics": 4,
+   "examples": [
+    "Supply Chain Resilience After Global Disruptions",
+    "International Trade and Exchange Rates",
+    "DevOps and CI/CD Pipelines"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pallet",
+   "topics": 4,
+   "examples": [
+    "Supply Chain Resilience After Global Disruptions",
+    "How Global Supply Chains Work",
+    "Aviation Logistics and Air Cargo"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "podium",
+   "topics": 4,
+   "examples": [
+    "Entrepreneurship 101: Pitching Your Startup to Investors",
+    "Performance Reviews and Feedback",
+    "How Elections Work"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "webcam",
+   "topics": 4,
+   "examples": [
+    "Remote Work and Hybrid Team Culture",
+    "Telemedicine: Healthcare from Home",
+    "Digital Tools for Teachers"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "first aid kit",
+   "topics": 4,
+   "examples": [
+    "Workplace Health, Safety and Burnout Prevention",
+    "First Aid Basics for Everyone",
+    "Workplace Safety and Hazard Prevention"
+   ],
+   "candidates": [
+    "first-quarter-moon",
+    "first-quarter-moon-face",
+    "ear-with-hearing-aid",
+    "paint-kit-dyn-clay",
+    "paint-kit-dyn-color",
+    "paint-kit-dyn-premium",
+    "paint-kit-dyn-gradient"
+   ]
+  },
+  {
+   "word": "traffic light",
+   "topics": 4,
+   "examples": [
+    "Self-Driving Cars and Computer Vision",
+    "Urban Mobility: Rethinking City Streets",
+    "Road Safety for Young Drivers"
+   ],
+   "candidates": [
+    "light-bulb",
+    "light-rail",
+    "light-blue-heart",
+    "light-bulb-dyn-clay"
+   ]
+  },
+  {
+   "word": "cell tower",
+   "topics": 4,
+   "examples": [
+    "5G Networks and What They Change",
+    "Fiber Optics vs Copper Cables",
+    "Launching a Rural Broadband Project"
+   ],
+   "candidates": [
+    "tokyo-tower"
+   ]
+  },
+  {
+   "word": "iceberg",
+   "topics": 4,
+   "examples": [
+    "Climate Change: The Science of Global Warming",
+    "Climate Change: Causes and Consequences for Grade 9",
+    "Sea Level Rise and Coastal Cities (TED-style Talk)"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "stamp",
+   "topics": 4,
+   "examples": [
+    "How a Bill Becomes Law",
+    "Introduction to Contract Law",
+    "Fundamentals of Intellectual Property"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "chess piece",
+   "topics": 3,
+   "examples": [
+    "Porter's Five Forces in the Airline Industry",
+    "Negotiation and Closing Techniques for B2B Sales",
+    "Leadership and Conflict Management"
+   ],
+   "candidates": [
+    "chess-pawn",
+    "chess-dyn-clay",
+    "chess-dyn-color",
+    "chess-dyn-premium",
+    "coin",
+    "puzzle-piece",
+    "3d-coin-dyn-clay",
+    "3d-coin-dyn-color"
+   ]
+  },
+  {
+   "word": "warehouse",
+   "topics": 3,
+   "examples": [
+    "Supply Chain Resilience After Global Disruptions",
+    "How Global Supply Chains Work",
+    "Commercial Real Estate Market Outlook"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "server rack",
+   "topics": 3,
+   "examples": [
+    "Digital Transformation Roadmap for Mid-Size Companies",
+    "Cryptocurrency and Blockchain Explained",
+    "Fraud Prevention and Cybersecurity in Banking"
+   ],
+   "candidates": [
+    "trackball",
+    "firecracker",
+    "rice-cracker",
+    "railway-track"
+   ]
+  },
+  {
+   "word": "shopping bag",
+   "topics": 3,
+   "examples": [
+    "Building a Brand Identity from Scratch",
+    "Consumer Behavior and Buying Decisions",
+    "Circular Economy and Zero Waste"
+   ],
+   "candidates": [
+    "shopping-bags",
+    "shopping-cart",
+    "money-bag",
+    "clutch-bag",
+    "bag-dyn-clay",
+    "bag-dyn-color"
+   ]
+  },
+  {
+   "word": "desk",
+   "topics": 3,
+   "examples": [
+    "Recruitment and Onboarding Best Practices",
+    "How to Study Effectively: Exam Revision Tips",
+    "Wellness at Work: Corporate Fitness Program"
+   ],
+   "candidates": [
+    "desktop-computer"
+   ]
+  },
+  {
+   "word": "whiteboard",
+   "topics": 3,
+   "examples": [
+    "Agile and Scrum for Software Teams",
+    "Data Visualization for Beginners",
+    "Digital Tools for Teachers"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "smart speaker",
+   "topics": 3,
+   "examples": [
+    "The Internet of Things in Smart Homes",
+    "Natural Language Processing and Chatbots",
+    "Smart Home Technology"
+   ],
+   "candidates": [
+    "muted-speaker",
+    "speaker-low-volume",
+    "speaker-high-volume",
+    "speaker-medium-volume"
+   ]
+  },
+  {
+   "word": "fiber cable",
+   "topics": 3,
+   "examples": [
+    "How the Internet Works",
+    "Fiber Optics vs Copper Cables",
+    "Undersea Cables: The Hidden Backbone of the Internet"
+   ],
+   "candidates": [
+    "mountain-cableway"
+   ]
+  },
+  {
+   "word": "cable reel",
+   "topics": 3,
+   "examples": [
+    "Fiber Optics vs Copper Cables",
+    "Undersea Cables: The Hidden Backbone of the Internet",
+    "Electrical Power Grids Explained"
+   ],
+   "candidates": [
+    "mountain-cableway"
+   ]
+  },
+  {
+   "word": "cable",
+   "topics": 3,
+   "examples": [
+    "Wi-Fi at Home: Tips for Better Coverage",
+    "Bridge Engineering Basics",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": [
+    "mountain-cableway"
+   ]
+  },
+  {
+   "word": "spring",
+   "topics": 3,
+   "examples": [
+    "Newton's Laws of Motion",
+    "Introduction to Mechanical Engineering",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": [
+    "hot-springs"
+   ]
+  },
+  {
+   "word": "circuit board",
+   "topics": 3,
+   "examples": [
+    "Electricity and Circuits",
+    "Predictive Maintenance with IoT Sensors",
+    "Industrial Robotics and Automation on the Factory Floor"
+   ],
+   "candidates": [
+    "clapper-board",
+    "keyboard",
+    "clipboard",
+    "skateboard"
+   ]
+  },
+  {
+   "word": "rover",
+   "topics": 3,
+   "examples": [
+    "The Apollo Missions: Humanity on the Moon",
+    "The Search for Life on Mars",
+    "The Commercial Space Economy: Opportunities for Business"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "power plug",
+   "topics": 3,
+   "examples": [
+    "Renewable Transition: Pitch for Climate Investors",
+    "How Electricity Reaches Your Home",
+    "Battery Storage and the Smart Grid"
+   ],
+   "candidates": [
+    "electric-plug"
+   ]
+  },
+  {
+   "word": "power plant",
+   "topics": 3,
+   "examples": [
+    "How Electricity Reaches Your Home",
+    "Nuclear Power: Facts and Myths",
+    "Geothermal and Hydropower: Under-Used Giants"
+   ],
+   "candidates": [
+    "potted-plant",
+    "eggplant"
+   ]
+  },
+  {
+   "word": "pylon",
+   "topics": 3,
+   "examples": [
+    "How Electricity Reaches Your Home",
+    "Wind Energy: From Blade to Grid",
+    "Battery Storage and the Smart Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gas pump",
+   "topics": 3,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030",
+    "Electric Vehicles: Past, Present, Future",
+    "Fleet Management and Telematics for Trucking Companies"
+   ],
+   "candidates": [
+    "fuel-pump"
+   ]
+  },
+  {
+   "word": "gas cylinder",
+   "topics": 3,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030",
+    "Hydrogen Economy: Promise and Reality",
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "wheelbarrow",
+   "topics": 3,
+   "examples": [
+    "Irrigation and Soil Health for Smallholders",
+    "Building a House: From Foundation to Roof",
+    "Urban Poverty and Community Solidarity"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "steel beam",
+   "topics": 3,
+   "examples": [
+    "How a Steel Mill Works",
+    "Bridge Engineering Basics",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": [
+    "beaming-face-with-smiling-eyes"
+   ]
+  },
+  {
+   "word": "traffic cone",
+   "topics": 3,
+   "examples": [
+    "Workplace Safety and Hazard Prevention",
+    "Construction Site Safety Orientation",
+    "Project Management for Construction Companies"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "blueprint roll",
+   "topics": 3,
+   "examples": [
+    "Building a House: From Foundation to Roof",
+    "Project Management for Construction Companies",
+    "BIM and Digital Construction"
+   ],
+   "candidates": [
+    "roll-of-paper",
+    "roll-brush-dyn-clay",
+    "roll-brush-dyn-color",
+    "roll-brush-dyn-premium"
+   ]
+  },
+  {
+   "word": "scale of justice",
+   "topics": 3,
+   "examples": [
+    "Introduction to Contract Law",
+    "Human Rights and the Rule of Law",
+    "The Criminal Trial Process"
+   ],
+   "candidates": [
+    "balance-scale"
+   ]
+  },
+  {
+   "word": "whistle",
+   "topics": 3,
+   "examples": [
+    "Corporate Governance and Compliance Training",
+    "The History and Rules of Football",
+    "Basketball Tactics and Teamwork"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "for sale sign",
+   "topics": 3,
+   "examples": [
+    "First-Time Home Buyer's Guide",
+    "Selling Your Home: Staging and Pricing",
+    "Real Estate Agency Sales Training"
+   ],
+   "candidates": [
+    "japanese-symbol-for-beginner",
+    "japanese-open-for-business-button",
+    "fork-and-knife",
+    "fortune-cookie",
+    "atm-sign",
+    "male-sign",
+    "stop-sign",
+    "female-sign"
+   ]
+  },
+  {
+   "word": "vase",
+   "topics": 3,
+   "examples": [
+    "Interior Design Basics for Small Apartments",
+    "Ancient Egypt: Pyramids, Pharaohs and the Nile",
+    "The Ming Dynasty and the Voyages of Zheng He"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "recycling bin",
+   "topics": 2,
+   "examples": [
+    "Sustainable Business Practices and ESG Strategy",
+    "Circular Economy and Zero Waste"
+   ],
+   "candidates": [
+    "recycling-symbol",
+    "litter-in-bin-sign"
+   ]
+  },
+  {
+   "word": "vault",
+   "topics": 2,
+   "examples": [
+    "How Banks Work: Deposits, Loans and Credit",
+    "Fraud Prevention and Cybersecurity in Banking"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "fingerprint",
+   "topics": 2,
+   "examples": [
+    "Fraud Prevention and Cybersecurity in Banking",
+    "GDPR and Data Privacy Compliance"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "data center",
+   "topics": 2,
+   "examples": [
+    "Cloud Migration Strategy for Mid-Size Companies",
+    "Securing the Cloud: Shared Responsibility"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sim card",
+   "topics": 2,
+   "examples": [
+    "How a Smartphone Works",
+    "Telecom Customer Experience Transformation"
+   ],
+   "candidates": [
+    "card-index",
+    "credit-card",
+    "card-file-box",
+    "card-dyn-clay"
+   ]
+  },
+  {
+   "word": "laser",
+   "topics": 2,
+   "examples": [
+    "The Future of Quantum Computing",
+    "Fiber Optics vs Copper Cables"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "fingerprint scanner",
+   "topics": 2,
+   "examples": [
+    "Privacy and Data Protection in the Age of AI",
+    "Password Hygiene and Multi-Factor Authentication"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "safe",
+   "topics": 2,
+   "examples": [
+    "Password Hygiene and Multi-Factor Authentication",
+    "Cryptography from Caesar to Encryption"
+   ],
+   "candidates": [
+    "safety-pin",
+    "safety-vest"
+   ]
+  },
+  {
+   "word": "modem",
+   "topics": 2,
+   "examples": [
+    "How the Internet Works",
+    "Fiber Optics vs Copper Cables"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "submarine",
+   "topics": 2,
+   "examples": [
+    "Undersea Cables: The Hidden Backbone of the Internet",
+    "World War II: Causes, Turning Points and Legacy"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "blackboard",
+   "topics": 2,
+   "examples": [
+    "Back to School: Welcome Assembly",
+    "Introduction to Calculus: Limits and Derivatives"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "easel",
+   "topics": 2,
+   "examples": [
+    "Project-Based Learning in the Classroom",
+    "A Journey through Western Art Movements"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "bunsen burner",
+   "topics": 2,
+   "examples": [
+    "The Periodic Table: Organizing the Elements",
+    "Chemical Reactions in Everyday Life"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pi",
+   "topics": 2,
+   "examples": [
+    "Introduction to Calculus: Limits and Derivatives",
+    "Geometry and Patterns in Nature"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "honeycomb",
+   "topics": 2,
+   "examples": [
+    "Geometry and Patterns in Nature",
+    "Beekeeping and Pollination"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "binoculars",
+   "topics": 2,
+   "examples": [
+    "Stargazing for Beginners: Constellations and Planets",
+    "Biodiversity Loss and Conservation Strategies"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "well",
+   "topics": 2,
+   "examples": [
+    "Water Scarcity and Management",
+    "Irrigation and Soil Health for Smallholders"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "dam",
+   "topics": 2,
+   "examples": [
+    "Water Scarcity and Management",
+    "Geothermal and Hydropower: Under-Used Giants"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lighthouse",
+   "topics": 2,
+   "examples": [
+    "Sea Level Rise and Coastal Cities (TED-style Talk)",
+    "Port Operations and Maritime Trade"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "transformer",
+   "topics": 2,
+   "examples": [
+    "How Electricity Reaches Your Home",
+    "Electrical Power Grids Explained"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "electricity meter",
+   "topics": 2,
+   "examples": [
+    "How Electricity Reaches Your Home",
+    "Home Energy Savings: Practical Tips"
+   ],
+   "candidates": [
+    "thermometer",
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "word": "barrel",
+   "topics": 2,
+   "examples": [
+    "Nuclear Power: Facts and Myths",
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "tanker",
+   "topics": 2,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030",
+    "Port Operations and Maritime Trade"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "heat pump",
+   "topics": 2,
+   "examples": [
+    "Home Energy Savings: Practical Tips",
+    "Home Energy Efficiency Upgrades"
+   ],
+   "candidates": [
+    "fuel-pump"
+   ]
+  },
+  {
+   "word": "radiator",
+   "topics": 2,
+   "examples": [
+    "Home Energy Savings: Practical Tips",
+    "Home Energy Efficiency Upgrades"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "turbine",
+   "topics": 2,
+   "examples": [
+    "Geothermal and Hydropower: Under-Used Giants",
+    "Introduction to Mechanical Engineering"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pipe",
+   "topics": 2,
+   "examples": [
+    "Geothermal and Hydropower: Under-Used Giants",
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "beehive",
+   "topics": 2,
+   "examples": [
+    "Organic vs Conventional Farming",
+    "Beekeeping and Pollination"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "airport tower",
+   "topics": 2,
+   "examples": [
+    "High-Speed Rail vs Short-Haul Flights",
+    "Aviation Logistics and Air Cargo"
+   ],
+   "candidates": [
+    "tokyo-tower"
+   ]
+  },
+  {
+   "word": "conveyor belt",
+   "topics": 2,
+   "examples": [
+    "Lean Manufacturing for Plant Teams",
+    "Industrial Robotics and Automation on the Factory Floor"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "anvil",
+   "topics": 2,
+   "examples": [
+    "How a Steel Mill Works",
+    "The Industrial Revolution and the Modern Factory"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "work boot",
+   "topics": 2,
+   "examples": [
+    "Workplace Safety and Hazard Prevention",
+    "Construction Site Safety Orientation"
+   ],
+   "candidates": [
+    "health-worker",
+    "office-worker",
+    "factory-worker",
+    "man-health-worker",
+    "hiking-boot",
+    "womans-boot"
+   ]
+  },
+  {
+   "word": "concrete block",
+   "topics": 2,
+   "examples": [
+    "Bridge Engineering Basics",
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "chisel",
+   "topics": 2,
+   "examples": [
+    "History of Gothic Cathedrals",
+    "Renovating Heritage Buildings"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "handcuffs",
+   "topics": 2,
+   "examples": [
+    "Human Rights and the Rule of Law",
+    "The Criminal Trial Process"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "apartment building",
+   "topics": 2,
+   "examples": [
+    "Real Estate Investing for Beginners",
+    "Property Management for Landlords"
+   ],
+   "candidates": [
+    "office-building",
+    "classical-building",
+    "building-construction"
+   ]
+  },
+  {
+   "word": "pyramid",
+   "topics": 2,
+   "examples": [
+    "Ancient Egypt: Pyramids, Pharaohs and the Nile",
+    "Indigenous Civilizations of the Americas: Maya, Aztec and Inca"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sword",
+   "topics": 2,
+   "examples": [
+    "The Fall of the Roman Empire",
+    "Japanese Culture: Tradition Meets Pop Culture"
+   ],
+   "candidates": [
+    "crossed-swords"
+   ]
+  },
+  {
+   "word": "loom",
+   "topics": 2,
+   "examples": [
+    "The Industrial Revolution and the Modern Factory",
+    "Preserving Intangible Heritage: Festivals and Crafts"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "binocular",
+   "topics": 2,
+   "examples": [
+    "Sustainable Tourism in East Africa: Safaris and Communities",
+    "The Amazon Rainforest and the Rivers of South America"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "jersey",
+   "topics": 2,
+   "examples": [
+    "The History and Rules of Football",
+    "Basketball Tactics and Teamwork"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "dumbbell",
+   "topics": 2,
+   "examples": [
+    "Building a Beginner's Home Workout Routine",
+    "Wellness at Work: Corporate Fitness Program"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "control tower",
+   "topics": 1,
+   "examples": [
+    "Porter's Five Forces in the Airline Industry"
+   ],
+   "candidates": [
+    "control-knobs",
+    "passport-control",
+    "tokyo-tower"
+   ]
+  },
+  {
+   "word": "kanban board",
+   "topics": 1,
+   "examples": [
+    "Project Management with Agile and Scrum"
+   ],
+   "candidates": [
+    "clapper-board",
+    "keyboard",
+    "clipboard",
+    "skateboard"
+   ]
+  },
+  {
+   "word": "dashboard",
+   "topics": 1,
+   "examples": [
+    "Quarterly Strategy Review for the Executive Team"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "hashtag sign",
+   "topics": 1,
+   "examples": [
+    "Social Media Marketing Plan for Gen Z"
+   ],
+   "candidates": [
+    "keycap-hashtag",
+    "atm-sign",
+    "male-sign",
+    "stop-sign",
+    "female-sign"
+   ]
+  },
+  {
+   "word": "funnel",
+   "topics": 1,
+   "examples": [
+    "The Sales Funnel: From Lead to Loyal Customer"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "price tag",
+   "topics": 1,
+   "examples": [
+    "Consumer Behavior and Buying Decisions"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "spotlight",
+   "topics": 1,
+   "examples": [
+    "Product Launch Strategy for a New Smartphone"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "database",
+   "topics": 1,
+   "examples": [
+    "Customer Relationship Management Best Practices"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "percent sign",
+   "topics": 1,
+   "examples": [
+    "Understanding Inflation and Interest Rates"
+   ],
+   "candidates": [
+    "atm-sign",
+    "male-sign",
+    "stop-sign",
+    "female-sign"
+   ]
+  },
+  {
+   "word": "bull",
+   "topics": 1,
+   "examples": [
+    "Stock Market Basics: Shares, Bonds and Funds"
+   ],
+   "candidates": [
+    "bullseye",
+    "bullet-train"
+   ]
+  },
+  {
+   "word": "snowball",
+   "topics": 1,
+   "examples": [
+    "Retirement Planning and Compound Interest"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "market stall",
+   "topics": 1,
+   "examples": [
+    "Microfinance and Economic Development in Africa"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sewing machine",
+   "topics": 1,
+   "examples": [
+    "Microfinance and Economic Development in Africa"
+   ],
+   "candidates": [
+    "sewing-needle",
+    "fax-machine",
+    "slot-machine"
+   ]
+  },
+  {
+   "word": "plant sprout",
+   "topics": 1,
+   "examples": [
+    "Microfinance and Economic Development in Africa"
+   ],
+   "candidates": [
+    "potted-plant",
+    "eggplant"
+   ]
+  },
+  {
+   "word": "id badge",
+   "topics": 1,
+   "examples": [
+    "Recruitment and Onboarding Best Practices"
+   ],
+   "candidates": [
+    "name-badge",
+    "badger"
+   ]
+  },
+  {
+   "word": "desk lamp",
+   "topics": 1,
+   "examples": [
+    "Remote Work and Hybrid Team Culture"
+   ],
+   "candidates": [
+    "desktop-computer",
+    "diya-lamp",
+    "couch-and-lamp",
+    "clamp"
+   ]
+  },
+  {
+   "word": "rack",
+   "topics": 1,
+   "examples": [
+    "Cloud Migration Strategy for Mid-Size Companies"
+   ],
+   "candidates": [
+    "trackball",
+    "firecracker",
+    "rice-cracker",
+    "railway-track"
+   ]
+  },
+  {
+   "word": "quantum computer",
+   "topics": 1,
+   "examples": [
+    "The Future of Quantum Computing"
+   ],
+   "candidates": [
+    "computer-disk",
+    "computer-mouse",
+    "desktop-computer",
+    "computer-dyn-clay"
+   ]
+  },
+  {
+   "word": "mainframe",
+   "topics": 1,
+   "examples": [
+    "A Short History of Computers"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "vacuum tube",
+   "topics": 1,
+   "examples": [
+    "A Short History of Computers"
+   ],
+   "candidates": [
+    "test-tube"
+   ]
+  },
+  {
+   "word": "barcode scanner",
+   "topics": 1,
+   "examples": [
+    "Big Data and Analytics in Retail"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "cash register",
+   "topics": 1,
+   "examples": [
+    "Big Data and Analytics in Retail"
+   ],
+   "candidates": [
+    "registered"
+   ]
+  },
+  {
+   "word": "radar",
+   "topics": 1,
+   "examples": [
+    "Self-Driving Cars and Computer Vision"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "hard drive",
+   "topics": 1,
+   "examples": [
+    "Ransomware: How Attacks Work and How to Respond"
+   ],
+   "candidates": [
+    "screwdriver"
+   ]
+  },
+  {
+   "word": "usb stick",
+   "topics": 1,
+   "examples": [
+    "Introduction to Ethical Hacking"
+   ],
+   "candidates": [
+    "joystick",
+    "lipstick",
+    "chopsticks"
+   ]
+  },
+  {
+   "word": "firewall",
+   "topics": 1,
+   "examples": [
+    "Zero Trust Architecture Explained"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "identity card",
+   "topics": 1,
+   "examples": [
+    "Zero Trust Architecture Explained"
+   ],
+   "candidates": [
+    "card-index",
+    "credit-card",
+    "card-file-box",
+    "card-dyn-clay"
+   ]
+  },
+  {
+   "word": "siren",
+   "topics": 1,
+   "examples": [
+    "Incident Response Plan for a Data Breach"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "enigma machine",
+   "topics": 1,
+   "examples": [
+    "Cryptography from Caesar to Encryption"
+   ],
+   "candidates": [
+    "fax-machine",
+    "slot-machine"
+   ]
+  },
+  {
+   "word": "poster",
+   "topics": 1,
+   "examples": [
+    "Security Awareness Month Kickoff"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "switchboard",
+   "topics": 1,
+   "examples": [
+    "History of the Telephone and Mobile Networks"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "telegraph",
+   "topics": 1,
+   "examples": [
+    "History of the Telephone and Mobile Networks"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "wifi extender",
+   "topics": 1,
+   "examples": [
+    "Wi-Fi at Home: Tips for Better Coverage"
+   ],
+   "candidates": [
+    "wifi-dyn-clay",
+    "wifi-dyn-color",
+    "wifi-dyn-premium",
+    "wifi-dyn-gradient"
+   ]
+  },
+  {
+   "word": "glucose meter",
+   "topics": 1,
+   "examples": [
+    "Understanding Type 2 Diabetes: Prevention and Care"
+   ],
+   "candidates": [
+    "thermometer",
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "word": "blood drop",
+   "topics": 1,
+   "examples": [
+    "Understanding Type 2 Diabetes: Prevention and Care"
+   ],
+   "candidates": [
+    "drop-of-blood",
+    "a-button-blood-type",
+    "b-button-blood-type",
+    "o-button-blood-type",
+    "droplet",
+    "sweat-droplets",
+    "umbrella-with-rain-drops"
+   ]
+  },
+  {
+   "word": "vaccine vial",
+   "topics": 1,
+   "examples": [
+    "How Vaccines Work"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "defibrillator",
+   "topics": 1,
+   "examples": [
+    "First Aid Basics for Everyone"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "mri scanner",
+   "topics": 1,
+   "examples": [
+    "Cancer Screening: Early Detection Saves Lives"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pillow",
+   "topics": 1,
+   "examples": [
+    "Sleep Science: Why Rest Matters"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "mortar and pestle",
+   "topics": 1,
+   "examples": [
+    "Pharmacy Basics: Safe Use of Medicines"
+   ],
+   "candidates": [
+    "nut-and-bolt",
+    "bow-and-arrow",
+    "couch-and-lamp",
+    "fork-and-knife"
+   ]
+  },
+  {
+   "word": "medicine cabinet",
+   "topics": 1,
+   "examples": [
+    "Pharmacy Basics: Safe Use of Medicines"
+   ],
+   "candidates": [
+    "file-cabinet"
+   ]
+  },
+  {
+   "word": "highlighter",
+   "topics": 1,
+   "examples": [
+    "How to Study Effectively: Exam Revision Tips"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "campus building",
+   "topics": 1,
+   "examples": [
+    "University Orientation: Your First Semester"
+   ],
+   "candidates": [
+    "office-building",
+    "classical-building",
+    "building-construction"
+   ]
+  },
+  {
+   "word": "blocks",
+   "topics": 1,
+   "examples": [
+    "Inclusive Education: Learning for Every Child"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "signpost",
+   "topics": 1,
+   "examples": [
+    "Career Guidance: Choosing Your Path After High School"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pendulum",
+   "topics": 1,
+   "examples": [
+    "Newton's Laws of Motion"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "cannon",
+   "topics": 1,
+   "examples": [
+    "Newton's Laws of Motion"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "periodic table",
+   "topics": 1,
+   "examples": [
+    "The Periodic Table: Organizing the Elements"
+   ],
+   "candidates": [
+    "potable-water",
+    "non-potable-water",
+    "japanese-acceptable-button"
+   ]
+  },
+  {
+   "word": "flower pot",
+   "topics": 1,
+   "examples": [
+    "Photosynthesis and the Energy of Plants"
+   ],
+   "candidates": [
+    "white-flower",
+    "wilted-flower",
+    "flower-playing-cards",
+    "sunflower",
+    "honey-pot",
+    "pot-of-food",
+    "potato",
+    "potted-plant"
+   ]
+  },
+  {
+   "word": "pea plant",
+   "topics": 1,
+   "examples": [
+    "DNA, Genes and Heredity"
+   ],
+   "candidates": [
+    "pea-pod",
+    "pear",
+    "peach",
+    "peacock",
+    "potted-plant",
+    "eggplant"
+   ]
+  },
+  {
+   "word": "wire",
+   "topics": 1,
+   "examples": [
+    "Electricity and Circuits"
+   ],
+   "candidates": [
+    "wireless"
+   ]
+  },
+  {
+   "word": "glacier",
+   "topics": 1,
+   "examples": [
+    "Climate Change: The Science of Global Warming"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "cell model",
+   "topics": 1,
+   "examples": [
+    "The Human Cell: Structure and Function"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "protractor",
+   "topics": 1,
+   "examples": [
+    "Geometry and Patterns in Nature"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "asteroid",
+   "topics": 1,
+   "examples": [
+    "A Tour of Our Solar System"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "lunar module",
+   "topics": 1,
+   "examples": [
+    "The Apollo Missions: Humanity on the Moon"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "mars",
+   "topics": 1,
+   "examples": [
+    "The Search for Life on Mars"
+   ],
+   "candidates": [
+    "maracas",
+    "kiss-mark",
+    "check-mark",
+    "cross-mark"
+   ]
+  },
+  {
+   "word": "launch pad",
+   "topics": 1,
+   "examples": [
+    "The Commercial Space Economy: Opportunities for Business"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "radar dish",
+   "topics": 1,
+   "examples": [
+    "Space Debris and Sustainable Orbits"
+   ],
+   "candidates": [
+    "petri-dish"
+   ]
+  },
+  {
+   "word": "fishing net",
+   "topics": 1,
+   "examples": [
+    "Ocean Plastic Pollution"
+   ],
+   "candidates": [
+    "fishing-pole",
+    "goal-net"
+   ]
+  },
+  {
+   "word": "chainsaw",
+   "topics": 1,
+   "examples": [
+    "Deforestation in the Amazon"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "faucet",
+   "topics": 1,
+   "examples": [
+    "Water Scarcity and Management"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "compost bin",
+   "topics": 1,
+   "examples": [
+    "Circular Economy and Zero Waste"
+   ],
+   "candidates": [
+    "litter-in-bin-sign"
+   ]
+  },
+  {
+   "word": "tin can",
+   "topics": 1,
+   "examples": [
+    "Circular Economy and Zero Waste"
+   ],
+   "candidates": [
+    "can-dyn-clay",
+    "can-dyn-color",
+    "can-dyn-premium",
+    "can-dyn-gradient"
+   ]
+  },
+  {
+   "word": "face mask",
+   "topics": 1,
+   "examples": [
+    "Air Quality in Cities: Health and Policy"
+   ],
+   "candidates": [
+    "cat-face",
+    "cow-face",
+    "dog-face",
+    "hot-face",
+    "diving-mask",
+    "face-with-medical-mask"
+   ]
+  },
+  {
+   "word": "air sensor",
+   "topics": 1,
+   "examples": [
+    "Air Quality in Cities: Health and Policy"
+   ],
+   "candidates": [
+    "airplane",
+    "small-airplane",
+    "airplane-arrival",
+    "airplane-departure"
+   ]
+  },
+  {
+   "word": "chimney",
+   "topics": 1,
+   "examples": [
+    "Air Quality in Cities: Health and Policy"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sandbag",
+   "topics": 1,
+   "examples": [
+    "Sea Level Rise and Coastal Cities (TED-style Talk)"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "generator",
+   "topics": 1,
+   "examples": [
+    "How Electricity Reaches Your Home"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "inverter",
+   "topics": 1,
+   "examples": [
+    "Solar Power for Beginners"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "solar farm",
+   "topics": 1,
+   "examples": [
+    "Solar Power for Beginners"
+   ],
+   "candidates": [
+    "farmer",
+    "man-farmer",
+    "woman-farmer"
+   ]
+  },
+  {
+   "word": "blade",
+   "topics": 1,
+   "examples": [
+    "Wind Energy: From Blade to Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "offshore platform",
+   "topics": 1,
+   "examples": [
+    "Wind Energy: From Blade to Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "windsock",
+   "topics": 1,
+   "examples": [
+    "Wind Energy: From Blade to Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "cooling tower",
+   "topics": 1,
+   "examples": [
+    "Nuclear Power: Facts and Myths"
+   ],
+   "candidates": [
+    "tokyo-tower"
+   ]
+  },
+  {
+   "word": "reactor",
+   "topics": 1,
+   "examples": [
+    "Nuclear Power: Facts and Myths"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "geiger counter",
+   "topics": 1,
+   "examples": [
+    "Nuclear Power: Facts and Myths"
+   ],
+   "candidates": [
+    "counterclockwise-arrows-button"
+   ]
+  },
+  {
+   "word": "oil barrel",
+   "topics": 1,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030"
+   ],
+   "candidates": [
+    "oil-drum"
+   ]
+  },
+  {
+   "word": "oil rig",
+   "topics": 1,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030"
+   ],
+   "candidates": [
+    "oil-drum",
+    "right-arrow",
+    "up-right-arrow",
+    "rightwards-hand",
+    "down-right-arrow"
+   ]
+  },
+  {
+   "word": "pump jack",
+   "topics": 1,
+   "examples": [
+    "Oil and Gas Markets Outlook 2030"
+   ],
+   "candidates": [
+    "fuel-pump",
+    "jack-o-lantern"
+   ]
+  },
+  {
+   "word": "hydrogen tank",
+   "topics": 1,
+   "examples": [
+    "Hydrogen Economy: Promise and Reality"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "fuel cell",
+   "topics": 1,
+   "examples": [
+    "Hydrogen Economy: Promise and Reality"
+   ],
+   "candidates": [
+    "fuel-pump"
+   ]
+  },
+  {
+   "word": "electrolyzer",
+   "topics": 1,
+   "examples": [
+    "Hydrogen Economy: Promise and Reality"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "smart meter",
+   "topics": 1,
+   "examples": [
+    "Battery Storage and the Smart Grid"
+   ],
+   "candidates": [
+    "thermometer",
+    "face-with-thermometer"
+   ]
+  },
+  {
+   "word": "lithium cell",
+   "topics": 1,
+   "examples": [
+    "Battery Storage and the Smart Grid"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "kerosene lamp",
+   "topics": 1,
+   "examples": [
+    "Energy Poverty and Access in Sub-Saharan Africa"
+   ],
+   "candidates": [
+    "diya-lamp",
+    "couch-and-lamp",
+    "clamp"
+   ]
+  },
+  {
+   "word": "waterfall",
+   "topics": 1,
+   "examples": [
+    "Geothermal and Hydropower: Under-Used Giants"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "combine harvester",
+   "topics": 1,
+   "examples": [
+    "From Seed to Harvest: How Wheat Grows"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sack of flour",
+   "topics": 1,
+   "examples": [
+    "From Seed to Harvest: How Wheat Grows"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "windmill",
+   "topics": 1,
+   "examples": [
+    "From Seed to Harvest: How Wheat Grows"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "soil sensor",
+   "topics": 1,
+   "examples": [
+    "Precision Agriculture with Drones and Sensors"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "bowl of rice",
+   "topics": 1,
+   "examples": [
+    "Global Food Security and Hunger"
+   ],
+   "candidates": [
+    "steaming-bowl",
+    "bowl-with-spoon",
+    "bowling",
+    "rice-ball",
+    "curry-rice",
+    "cooked-rice",
+    "rice-cracker"
+   ]
+  },
+  {
+   "word": "sack of grain",
+   "topics": 1,
+   "examples": [
+    "Global Food Security and Hunger"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "empty plate",
+   "topics": 1,
+   "examples": [
+    "Global Food Security and Hunger"
+   ],
+   "candidates": [
+    "empty-nest",
+    "fork-and-knife-with-plate"
+   ]
+  },
+  {
+   "word": "greenhouse",
+   "topics": 1,
+   "examples": [
+    "Vertical Farming and Urban Agriculture"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "led grow light",
+   "topics": 1,
+   "examples": [
+    "Vertical Farming and Urban Agriculture"
+   ],
+   "candidates": [
+    "ledger",
+    "growing-heart",
+    "light-bulb",
+    "light-rail",
+    "light-blue-heart",
+    "light-bulb-dyn-clay"
+   ]
+  },
+  {
+   "word": "barn",
+   "topics": 1,
+   "examples": [
+    "Dairy Farm Business Plan"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "hay bale",
+   "topics": 1,
+   "examples": [
+    "Dairy Farm Business Plan"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "milk can",
+   "topics": 1,
+   "examples": [
+    "Dairy Farm Business Plan"
+   ],
+   "candidates": [
+    "glass-of-milk",
+    "milky-way",
+    "can-dyn-clay",
+    "can-dyn-color",
+    "can-dyn-premium",
+    "can-dyn-gradient"
+   ]
+  },
+  {
+   "word": "refrigerator",
+   "topics": 1,
+   "examples": [
+    "Reducing Food Waste in Restaurants"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "hoe",
+   "topics": 1,
+   "examples": [
+    "Irrigation and Soil Health for Smallholders"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sprinkler",
+   "topics": 1,
+   "examples": [
+    "Irrigation and Soil Health for Smallholders"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "delivery van",
+   "topics": 1,
+   "examples": [
+    "Last-Mile Delivery: Costs and Innovations"
+   ],
+   "candidates": [
+    "delivery-truck"
+   ]
+  },
+  {
+   "word": "cargo bike",
+   "topics": 1,
+   "examples": [
+    "Last-Mile Delivery: Costs and Innovations"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "parcel locker",
+   "topics": 1,
+   "examples": [
+    "Last-Mile Delivery: Costs and Innovations"
+   ],
+   "candidates": [
+    "locker-dyn-clay",
+    "locker-dyn-color",
+    "locker-dyn-premium",
+    "locker-dyn-gradient"
+   ]
+  },
+  {
+   "word": "gantry crane",
+   "topics": 1,
+   "examples": [
+    "Port Operations and Maritime Trade"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "tugboat",
+   "topics": 1,
+   "examples": [
+    "Port Operations and Maritime Trade"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "trailer",
+   "topics": 1,
+   "examples": [
+    "Fleet Management and Telematics for Trucking Companies"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gps device",
+   "topics": 1,
+   "examples": [
+    "Fleet Management and Telematics for Trucking Companies"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "self-driving car",
+   "topics": 1,
+   "examples": [
+    "The Future of Autonomous Vehicles"
+   ],
+   "candidates": [
+    "selfie",
+    "tram-car",
+    "police-car",
+    "racing-car",
+    "railway-car"
+   ]
+  },
+  {
+   "word": "lidar sensor",
+   "topics": 1,
+   "examples": [
+    "The Future of Autonomous Vehicles"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "ingot",
+   "topics": 1,
+   "examples": [
+    "How a Steel Mill Works"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "blast furnace",
+   "topics": 1,
+   "examples": [
+    "How a Steel Mill Works"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sensor",
+   "topics": 1,
+   "examples": [
+    "Predictive Maintenance with IoT Sensors"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gauge",
+   "topics": 1,
+   "examples": [
+    "Predictive Maintenance with IoT Sensors"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "shipping container",
+   "topics": 1,
+   "examples": [
+    "Supply Chain Resilience for Manufacturers"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "piston",
+   "topics": 1,
+   "examples": [
+    "Introduction to Mechanical Engineering"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pulley",
+   "topics": 1,
+   "examples": [
+    "Introduction to Mechanical Engineering"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "bearing",
+   "topics": 1,
+   "examples": [
+    "Introduction to Mechanical Engineering"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "power pylon",
+   "topics": 1,
+   "examples": [
+    "Electrical Power Grids Explained"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "valve",
+   "topics": 1,
+   "examples": [
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "storage tank",
+   "topics": 1,
+   "examples": [
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "test tube rack",
+   "topics": 1,
+   "examples": [
+    "Chemical Process Engineering: From Raw Material to Product"
+   ],
+   "candidates": [
+    "test-tube",
+    "trackball",
+    "firecracker",
+    "rice-cracker",
+    "railway-track"
+   ]
+  },
+  {
+   "word": "filament spool",
+   "topics": 1,
+   "examples": [
+    "3D Printing in Industrial Production"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "engine part",
+   "topics": 1,
+   "examples": [
+    "3D Printing in Industrial Production"
+   ],
+   "candidates": [
+    "fire-engine",
+    "part-alternation-mark",
+    "party-popper",
+    "partying-face",
+    "department-store"
+   ]
+  },
+  {
+   "word": "prosthetic hand",
+   "topics": 1,
+   "examples": [
+    "3D Printing in Industrial Production"
+   ],
+   "candidates": [
+    "ok-hand",
+    "raised-hand",
+    "waving-hand",
+    "call-me-hand"
+   ]
+  },
+  {
+   "word": "cement mixer",
+   "topics": 1,
+   "examples": [
+    "Building a House: From Foundation to Roof"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "excavator",
+   "topics": 1,
+   "examples": [
+    "Building a House: From Foundation to Roof"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "wooden beam",
+   "topics": 1,
+   "examples": [
+    "Sustainable Architecture and Green Buildings"
+   ],
+   "candidates": [
+    "beaming-face-with-smiling-eyes"
+   ]
+  },
+  {
+   "word": "safety harness",
+   "topics": 1,
+   "examples": [
+    "Construction Site Safety Orientation"
+   ],
+   "candidates": [
+    "safety-pin",
+    "safety-vest"
+   ]
+  },
+  {
+   "word": "scaffold",
+   "topics": 1,
+   "examples": [
+    "Construction Site Safety Orientation"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "suspension bridge",
+   "topics": 1,
+   "examples": [
+    "Bridge Engineering Basics"
+   ],
+   "candidates": [
+    "suspension-railway",
+    "bridge-at-night"
+   ]
+  },
+  {
+   "word": "bridge arch",
+   "topics": 1,
+   "examples": [
+    "Bridge Engineering Basics"
+   ],
+   "candidates": [
+    "bridge-at-night"
+   ]
+  },
+  {
+   "word": "truss",
+   "topics": 1,
+   "examples": [
+    "Bridge Engineering Basics"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "bench",
+   "topics": 1,
+   "examples": [
+    "Urban Planning for Livable Cities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "street lamp",
+   "topics": 1,
+   "examples": [
+    "Urban Planning for Livable Cities"
+   ],
+   "candidates": [
+    "diya-lamp",
+    "couch-and-lamp",
+    "clamp"
+   ]
+  },
+  {
+   "word": "stone block",
+   "topics": 1,
+   "examples": [
+    "History of Gothic Cathedrals"
+   ],
+   "candidates": [
+    "gem-stone",
+    "curling-stone",
+    "headstone"
+   ]
+  },
+  {
+   "word": "wooden plank",
+   "topics": 1,
+   "examples": [
+    "Structural Engineering: Loads and Materials"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "roof tile",
+   "topics": 1,
+   "examples": [
+    "Renovating Heritage Buildings"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "parliament building",
+   "topics": 1,
+   "examples": [
+    "How a Bill Becomes Law"
+   ],
+   "candidates": [
+    "office-building",
+    "classical-building",
+    "building-construction"
+   ]
+  },
+  {
+   "word": "ballot paper",
+   "topics": 1,
+   "examples": [
+    "How Elections Work"
+   ],
+   "candidates": [
+    "ballot-box-with-ballot",
+    "roll-of-paper",
+    "red-paper-lantern",
+    "paperclip",
+    "linked-paperclips"
+   ]
+  },
+  {
+   "word": "voting booth",
+   "topics": 1,
+   "examples": [
+    "How Elections Work"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "filing cabinet",
+   "topics": 1,
+   "examples": [
+    "GDPR and Data Privacy Compliance"
+   ],
+   "candidates": [
+    "file-cabinet"
+   ]
+  },
+  {
+   "word": "police badge",
+   "topics": 1,
+   "examples": [
+    "The Criminal Trial Process"
+   ],
+   "candidates": [
+    "police-car",
+    "police-officer",
+    "man-police-officer",
+    "oncoming-police-car",
+    "name-badge",
+    "badger"
+   ]
+  },
+  {
+   "word": "witness stand",
+   "topics": 1,
+   "examples": [
+    "The Criminal Trial Process"
+   ],
+   "candidates": [
+    "man-standing",
+    "woman-standing",
+    "person-standing"
+   ]
+  },
+  {
+   "word": "town hall",
+   "topics": 1,
+   "examples": [
+    "Local Government Budget Town Hall"
+   ],
+   "candidates": [
+    "shallow-pan-of-food"
+   ]
+  },
+  {
+   "word": "paint can",
+   "topics": 1,
+   "examples": [
+    "Selling Your Home: Staging and Pricing"
+   ],
+   "candidates": [
+    "paint-kit-dyn-clay",
+    "paint-kit-dyn-color",
+    "paint-brush-dyn-clay",
+    "paint-brush-dyn-color",
+    "can-dyn-clay",
+    "can-dyn-color",
+    "can-dyn-premium",
+    "can-dyn-gradient"
+   ]
+  },
+  {
+   "word": "paint roller",
+   "topics": 1,
+   "examples": [
+    "Property Management for Landlords"
+   ],
+   "candidates": [
+    "paint-kit-dyn-clay",
+    "paint-kit-dyn-color",
+    "paint-brush-dyn-clay",
+    "paint-brush-dyn-color",
+    "roller-skate",
+    "roller-coaster"
+   ]
+  },
+  {
+   "word": "office desk",
+   "topics": 1,
+   "examples": [
+    "Commercial Real Estate Market Outlook"
+   ],
+   "candidates": [
+    "post-office",
+    "office-worker",
+    "office-building",
+    "man-office-worker",
+    "desktop-computer"
+   ]
+  },
+  {
+   "word": "floor lamp",
+   "topics": 1,
+   "examples": [
+    "Interior Design Basics for Small Apartments"
+   ],
+   "candidates": [
+    "rolling-on-the-floor-laughing",
+    "diya-lamp",
+    "couch-and-lamp",
+    "clamp"
+   ]
+  },
+  {
+   "word": "bookshelf",
+   "topics": 1,
+   "examples": [
+    "Interior Design Basics for Small Apartments"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "armchair",
+   "topics": 1,
+   "examples": [
+    "Interior Design Basics for Small Apartments"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "rug",
+   "topics": 1,
+   "examples": [
+    "Interior Design Basics for Small Apartments"
+   ],
+   "candidates": [
+    "rugby-football"
+   ]
+  },
+  {
+   "word": "doorbell",
+   "topics": 1,
+   "examples": [
+    "Smart Home Technology"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "sphinx",
+   "topics": 1,
+   "examples": [
+    "Ancient Egypt: Pyramids, Pharaohs and the Nile"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "obelisk",
+   "topics": 1,
+   "examples": [
+    "Ancient Egypt: Pyramids, Pharaohs and the Nile"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "column",
+   "topics": 1,
+   "examples": [
+    "The Fall of the Roman Empire"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "chariot",
+   "topics": 1,
+   "examples": [
+    "The Fall of the Roman Empire"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "gold bar",
+   "topics": 1,
+   "examples": [
+    "Mali Empire and Mansa Musa: Gold of West Africa"
+   ],
+   "candidates": [
+    "bar-chart",
+    "chocolate-bar",
+    "barber-pole",
+    "antenna-bars"
+   ]
+  },
+  {
+   "word": "steam engine",
+   "topics": 1,
+   "examples": [
+    "The Industrial Revolution and the Modern Factory"
+   ],
+   "candidates": [
+    "face-with-steam-from-nose",
+    "steaming-bowl",
+    "man-in-steamy-room",
+    "woman-in-steamy-room",
+    "fire-engine"
+   ]
+  },
+  {
+   "word": "coal",
+   "topics": 1,
+   "examples": [
+    "The Industrial Revolution and the Modern Factory"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "tank",
+   "topics": 1,
+   "examples": [
+    "World War II: Causes, Turning Points and Legacy"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "pagoda",
+   "topics": 1,
+   "examples": [
+    "The Ming Dynasty and the Voyages of Zheng He"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "seismograph",
+   "topics": 1,
+   "examples": [
+    "Volcanoes, Earthquakes and Plate Tectonics"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "road sign",
+   "topics": 1,
+   "examples": [
+    "Mega-Cities: Urbanization from Lagos to Tokyo"
+   ],
+   "candidates": [
+    "atm-sign",
+    "male-sign",
+    "stop-sign",
+    "female-sign"
+   ]
+  },
+  {
+   "word": "kettlebell",
+   "topics": 1,
+   "examples": [
+    "Building a Beginner's Home Workout Routine"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "yoga mat",
+   "topics": 1,
+   "examples": [
+    "Building a Beginner's Home Workout Routine"
+   ],
+   "candidates": [
+    "mate"
+   ]
+  },
+  {
+   "word": "jump rope",
+   "topics": 1,
+   "examples": [
+    "Building a Beginner's Home Workout Routine"
+   ],
+   "candidates": [
+    "globe-showing-europe-africa"
+   ]
+  },
+  {
+   "word": "torch",
+   "topics": 1,
+   "examples": [
+    "The Olympic Games: From Athens to Paris"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "javelin",
+   "topics": 1,
+   "examples": [
+    "The Olympic Games: From Athens to Paris"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "treadmill",
+   "topics": 1,
+   "examples": [
+    "Wellness at Work: Corporate Fitness Program"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "finish line",
+   "topics": 1,
+   "examples": [
+    "Marathon Running Culture in Kenya and Ethiopia"
+   ],
+   "candidates": [
+    "dotted-line-face"
+   ]
+  },
+  {
+   "word": "hoop",
+   "topics": 1,
+   "examples": [
+    "Basketball Tactics and Teamwork"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "scoreboard",
+   "topics": 1,
+   "examples": [
+    "Basketball Tactics and Teamwork"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "screen",
+   "topics": 1,
+   "examples": [
+    "The Rise of Esports and Gaming Athletes"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "vinyl",
+   "topics": 1,
+   "examples": [
+    "African Music: Rhythms from Afrobeats to Mbalax"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "film reel",
+   "topics": 1,
+   "examples": [
+    "The Art of Cinema: From Silent Films to Streaming"
+   ],
+   "candidates": [
+    "film-frames",
+    "film-projector"
+   ]
+  },
+  {
+   "word": "costume",
+   "topics": 1,
+   "examples": [
+    "Preserving Intangible Heritage: Festivals and Crafts"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "harp",
+   "topics": 1,
+   "examples": [
+    "Introduction to Classical Music and the Orchestra"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "concert hall",
+   "topics": 1,
+   "examples": [
+    "Introduction to Classical Music and the Orchestra"
+   ],
+   "candidates": [
+    "shallow-pan-of-food"
+   ]
+  },
+  {
+   "word": "dome",
+   "topics": 1,
+   "examples": [
+    "How Architecture Shapes our Cities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "blueprint",
+   "topics": 1,
+   "examples": [
+    "How Architecture Shapes our Cities"
+   ],
+   "candidates": []
+  },
+  {
+   "word": "spray can",
+   "topics": 1,
+   "examples": [
+    "Street Art, Graffiti and Urban Culture"
+   ],
+   "candidates": [
+    "can-dyn-clay",
+    "can-dyn-color",
+    "can-dyn-premium",
+    "can-dyn-gradient"
+   ]
+  }
+ ]
+}

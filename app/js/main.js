@@ -14,6 +14,7 @@ import { initUpdates, askChoice, checkNow } from './updates.js';
 import { t as tr, translateDom, lang, LANGS, setLang } from './i18n.js';
 import { loadBrand, resizeDialog, versionsDialog, snapshotVersion, userTemplates, saveAsTemplate, getFolders, addFolder, deleteFolder, askName } from './pro.js';
 import { initConnector } from './connector.js';
+import { initAi, openAi } from './ai.js';
 let homeFolder = null;
 
 const $ = (s) => document.querySelector(s);
@@ -32,6 +33,7 @@ wireTopbar();
 updateNet();
 initUpdates();
 initConnector({ openDoc, showHome });
+initAi({ openDoc });
 window.addEventListener('online', () => { state.online = true; updateNet(); });
 window.addEventListener('offline', () => { state.online = false; updateNet(); });
 try { state.onlineEnabled = localStorage.getItem('deckly-online') !== 'off'; } catch { /* */ }
@@ -159,6 +161,8 @@ function wireTopbar() {
   $('#homeUpdates').onclick = (e) => popover(e.currentTarget, `<div class="pop-list"><button data-u="check">${ic('refresh-cw')} ${tr('Check for updates')}</button><button data-u="settings">${ic('settings')} ${tr('Update settings…')}</button></div>`,
     (p) => { p.onclick = (ev) => { const u = ev.target.closest('[data-u]')?.dataset.u; if (!u) return; closePopover(); if (u === 'check') checkNow(); else askChoice(); }; });
   $('#homeClaude').onclick = () => document.dispatchEvent(new Event('deckly-claude'));
+  $('#homeAi').onclick = () => openAi();
+  $('#aiBtn').onclick = () => openAi();
   $('#fileOpen').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     openFile(f);
@@ -203,6 +207,8 @@ function fileAction(a) {
   if (a === 'update-settings') askChoice();
   if (a === 'language') langMenu($('#fileMenuBtn'));
   if (a === 'claude') document.dispatchEvent(new Event('deckly-claude'));
+  if (a === 'ai') openAi();
+  if (a === 'ai-settings') openAi('settings');
   if (a === 'credits') creditsDialog();
 }
 function langMenu(anchor) {

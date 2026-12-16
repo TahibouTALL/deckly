@@ -1,0 +1,3 @@
+onnxruntime-web (ort-wasm-simd-threaded.*) — Copyright (c) Microsoft Corporation. MIT License.
+https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+Model: Xenova/clip-vit-base-patch32 (OpenAI CLIP, MIT), downloaded from Hugging Face into the browser cache.
