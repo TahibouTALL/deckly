@@ -177,7 +177,7 @@ async function run(req) {
     const { composeDeck } = await import('./kb/compose.js');
     // the site's own server can draw an illustration where no photo fits (not with a personal key, not offline)
     const illustrate = !D() && webCfg().mode !== 'own' ? async (prompt, signal) => {
-      const r = await fetch('api/illustrate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, code: webCfg().code || '' }), signal });
+      const r = await fetch('api/illustrate', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ prompt, code: webCfg().code || '' }), signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(25000)]) : AbortSignal.timeout(25000) });
       return r.ok ? r.json() : null;
     } : null;
     if (target) {

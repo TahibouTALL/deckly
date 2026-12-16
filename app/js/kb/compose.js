@@ -124,7 +124,7 @@ function iconBox(st, c, word, x, y, s, g) {
   return out;
 }
 // a point's icon word, with the variant asked for a repeated word ("gear#1" = the second drawing of a gear)
-const iw = (p) => (p.icon || p.title ? (p.icon || '') + (p.alt ? '#' + p.alt : '') + '@' + String(p.title || '').toLowerCase().replace(/[^a-z\s-]/g, '') : '');
+const iw = (p) => (p.icon || p.title ? (p.icon || '') + (p.alt ? '#' + p.alt : '') + '@' + String(p.title || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z\s-]/g, '') : '');
 // the 3D object for a word: exact name, then a name that holds the word (never the same object twice in a deck)
 // the 3D object: the style's own 3dicons look first (clay, gradient, premium: names "rocket-dyn-clay"), then Fluent 3D
 function obj3d(word, used, look) {
@@ -149,7 +149,8 @@ function objectBlock(st, c, url, cx, cy, sz) {
     R('circle', cx - sz * 0.62, cy - sz * 0.62, sz * 1.24, sz * 1.24, 'transparent', { stroke: 3, strokeColor: alpha(c.accent, 0.45), r: 'deco' }),
     R('circle', cx - sz * 0.5, cy - sz * 0.5, sz, sz, c.dark ? alpha('#FFFFFF', 0.08) : alpha(st.colors.accent, 0.1), { r: 'deco' }),
     R('circle', cx + sz * 0.42, cy - sz * 0.55, sz * 0.14, sz * 0.14, st.colors.accent2, { r: 'deco' }),
-    OBJ(url, cx - sz * 0.42, cy - sz * 0.42, sz * 0.84),
+    // the emoji-style objects are 192 px images: drawn larger than about 1.6 times, they blur on a projector
+    ...(() => { const k = /-dyn-/.test(url) ? 0.42 : 0.31; return [OBJ(url, cx - sz * k, cy - sz * k, sz * k * 2)]; })(),
   ];
 }
 
@@ -343,9 +344,18 @@ V.cover = {
     if (s.kicker) els.push(label(st, c, s.kicker, W - M - 600, H - 150, 600, { color: c.text, align: 'right' }));
     return els;
   },
-  fullImage: (st, s, c) => [IMG(s.image || 'night city', 0, 0, W, H, { filters: { brightness: 55, ...(st.photo.gray ? { grayscale: 100 } : {}) } }),
-    T(caseOf(st, s.title), M, 760, 1400, 190, { font: st.head.font, bold: true, spacing: st.head.spacing, lh: 0.95, color: '#FFFFFF', maxLines: 2, min: 100, r: 'title', valign: 'bottom' }),
-    ...(s.subtitle ? [body(st, c, s.subtitle, M + 8, 800, 1100, { size: 36, color: '#FFFFFF', maxLines: 2 })] : [])],
+  // the picture over the whole slide, darkened toward the bottom where the title sits (the title and the subtitle
+  // stacked from the bottom up, never over each other)
+  fullImage: (st, s, c) => {
+    const els = [IMG(s.image || 'night city', 0, 0, W, H, { filters: pf(st) }),
+      R('rect', 0, H * 0.3, W, H * 0.7, 'transparent', { gradient: { type: 'linear', angle: 180, stops: [['rgba(0,0,0,0)', 0], ['rgba(0,0,0,0.78)', 100]] }, r: 'image' })];
+    const t = T(caseOf(st, s.title), M, 0, 1500, 150, { font: st.head.font, bold: true, spacing: st.head.spacing, lh: 0.98, color: '#FFFFFF', maxLines: 3, min: 80, r: 'title' });
+    const sub = s.subtitle ? body(st, c, s.subtitle, M + 6, 0, 1150, { size: 38, color: '#FFFFFF', maxLines: 2 }) : null;
+    t.y = H - 110 - (sub ? sub.h + 30 : 0) - t.h;
+    if (sub) sub.y = t.y + t.h + 30;
+    if (s.kicker) els.push(label(st, c, s.kicker, M + 4, t.y - 70, 1200, { color: '#FFFFFF', r: 'kicker' }));
+    return [...els, t, ...(sub ? [sub] : [])];
+  },
   centered: (st, s, c) => {
     const els = [];
     const tb = titleBlock(st, c, s, 260, 330, 1400, { size: 112, align: 'center', maxLines: 3, gap: 30 });
@@ -440,6 +450,15 @@ V.agenda = {
 };
 
 V.statement = {
+  // the key sentence beside a large picture (Gamma-like): only when the AI gave the slide an image
+  photo: (st, s, c, ctx) => {
+    const right = ctx.n % 2 === 0, ix = right ? W - 820 : 0, x = right ? M : 820 + 110, w = W - 820 - 110 - M;
+    const els = [IMG(s.image, ix, 0, 820, H, { filters: pf(st) })];
+    if (s.kicker) els.push(label(st, c, s.kicker, x, 300, w, { r: 'kicker' }));
+    els.push(T(s.title || s.text, x, s.kicker ? 360 : 320, w, 80, { font: st.head.font, bold: st.head.bold, upper: st.head.upper, lh: 1.15, color: c.text, html: titleHtml(s.title || s.text, s.highlight, c.accent), maxLines: 6, min: 44, r: 'title' }));
+    if (s.text && s.title) els.push(body(st, c, s.text, x, (s.kicker ? 360 : 320) + els[els.length - 1].h + 44, w, { maxLines: 4 }));
+    return els;
+  },
   object: (st, s, c) => {
     const els = [...objectBlock(st, c, s._obj, 1440, 540, 520)];
     if (s.kicker) els.push(...titleBlock(st, c, { kicker: s.kicker, title: '' }, M, 300, 1000, { size: 10 }).els.filter((e) => e._r === 'kicker'));
@@ -538,9 +557,9 @@ V.process = {
       els.push(R('circle', cx - d / 2 - 10, cy - 10, d + 20, d + 20, c.bg, { r: 'icon', g: i }));
       els.push(...iconBox({ ...st, icon: { ...st.icon, box: st.icon.box === 'none' ? 'ring' : st.icon.box === 'square' ? 'circle' : st.icon.box } }, c, iw(p), cx - d / 2, cy, d, i));
       els.push(label(st, c, `${String(i + 1).padStart(2, '0')}`, cx - 60, cy - 60, 120, { align: 'center', g: i, size: 20 }));
-      if (p.title) els.push(itemTitle(st, c, p.title, cx - cw / 2 + 20, cy + d + 40, cw - 40, { align: 'center', g: i }));
-      els.push(body(st, c, p.text, cx - cw / 2 + 20, cy + d + (p.title ? 120 : 40), cw - 40, { align: 'center', g: i, maxLines: 4, size: st.body.size }));
     });
+    // titles of 2 lines push every text down together (no title over its text), one size for all
+    els.push(...columnsText(st, c, pts.map((p, i) => ({ p, i, x: M + i * cw + 20, y: cy + d + 40, w: cw - 40 })), { align: 'center', maxH: H - MY - (cy + d + 40) }));
     return els;
   },
   arrows: (st, s, c) => {
@@ -647,7 +666,7 @@ V.bignumber = {
   },
   split: (st, s, c, ctx) => {
     const els = [];
-    els.push(T(s.value || s.stats?.[0]?.value || '', M - 10, 230, 1100, 330, { font: st.head.font, bold: true, spacing: -4, lh: 1, color: c.accent, maxLines: 1, min: 140, r: 'stat' }));
+    els.push(T(s.value || s.stats?.[0]?.value || '', M - 10, 230, 1000, 330, { font: st.head.font, bold: true, spacing: -4, lh: 1, color: c.accent, maxLines: 1, min: 120, r: 'stat' })); // 110 px clear of the picture
     els.push(T(s.label || s.title || '', M, 640, 880, 56, { font: st.head.font, bold: st.head.bold, lh: 1.15, color: c.text, maxLines: 3, min: 36, r: 'title' }));
     if (s.text) els.push(body(st, c, s.text, M, 860, 880, { maxLines: 3 }));
     els.push(IMG(s.image || ctx.topic, 1220, 140, 580, 800, { frame: st.photo.frame === 'circle' ? 'circle' : 'rect', radius: st.photo.radius }));
@@ -656,7 +675,8 @@ V.bignumber = {
   circle: (st, s, c) => {
     const els = [R('circle', 1020, 120, 980, 980, c.accentFill, { r: 'image' })];
     const on = palette({ ...st, colors: { ...st.colors, bg: c.accentFill } }, 'bg');
-    els.push(T(s.value || '', 1100, 400, 820, 230, { font: st.head.font, bold: true, spacing: -3, color: on.text, align: 'center', maxLines: 1, min: 100, r: 'stat' }));
+    // inside the visible part of the circle (it runs off the slide on the right): centred on it, 90 px from the edge
+    els.push(T(s.value || s.stats?.[0]?.value || '', 1160, 420, 700, 200, { font: st.head.font, bold: true, spacing: -3, color: on.text, align: 'center', maxLines: 1, min: 70, r: 'stat' }));
     els.push(T(s.label || s.title || '', M, 300, 820, 84, { font: st.head.font, bold: st.head.bold, lh: 1.08, color: c.text, maxLines: 3, min: 44, r: 'title' }));
     if (s.text) els.push(body(st, c, s.text, M, 640, 760, { maxLines: 4 }));
     return els;
@@ -924,6 +944,8 @@ export function tintColors(colors, hex) {
     const c = hexHsl(v);
     if (!c || c.s < 0.12) { out[k] = v; continue; }
     let h = (c.h + turn + 360) % 360;
+    // orange / yellow at a dark value is brown, a muddy page: the dark colours and the text keep the style's own hue
+    if (h > 15 && h < 65 && c.l < 0.35) { out[k] = v; continue; }
     if (h > 48 && h < 75 && c.l < 0.5) h = 38; // dark yellow turns olive: amber instead
     // the main colours take the subject's own vividness; the accent moves a little toward its lightness (contrast kept)
     const sat = k === 'accent' || k === 'accent2' ? Math.max(c.s, to.s * 0.9) : k === 'dark' ? Math.max(c.s, to.s * 0.6) : c.s;
@@ -934,7 +956,7 @@ export function tintColors(colors, hex) {
 }
 
 // the layouts a role can take (for the judge: another one to try when a slide scores low)
-export const variantsOf = (role) => Object.keys(V[role] || {}).filter((k) => k !== 'object');
+export const variantsOf = (role) => Object.keys(V[role] || {}).filter((k) => k !== 'object' && k !== 'photo'); // photo: only with the AI's picture
 
 export async function composeDeck(deck, opts = {}) {
   if (deckLocale(deck) === 'fr-FR') frenchTypography(deck);
@@ -980,6 +1002,13 @@ export async function composeDeck(deck, opts = {}) {
     if (s._obj && variants.object) vname = 'object';
     else if (vname === 'object') vname = Object.keys(variants).find((k) => k !== 'object');
     if (!variants[vname]) vname = Object.keys(variants)[0];
+    // a picture the AI asked for is shown: a statement with an image takes the photo layout (not a 3D object), a cover
+    // whose style has no picture takes the nearest one that has (full picture for the dark ones, split for the light)
+    if (role === 'statement') { if (s.image) { vname = 'photo'; delete s._obj; } else if (vname === 'photo') vname = 'left'; }
+    // no picture asked for a big number: no stand-in photo from the library beside it (a bakery for a seed round)
+    if (role === 'bignumber' && vname === 'split' && !s.image) vname = 'circle';
+    if ((role === 'cover' || role === 'closing') && s.image && ['hero', 'darkHero', 'poster', 'centered', 'quiet'].includes(vname))
+      vname = ['centered', 'quiet'].includes(vname) ? 'split' : 'fullImage';
     if (opts.force?.[i] && variants[opts.force[i]]) vname = opts.force[i]; // the judge asked for another layout
     ctx.n = i;
     ctx.dense = ['table', 'chart'].includes(role) || (role === 'points' && (s.points || []).length >= 5);
@@ -1030,7 +1059,8 @@ export async function composeDeck(deck, opts = {}) {
       const pack = e._mono ? mono : e._illus && st.icon.illus ? st.icon.illus : st.icon.pack;
       x.hit = await resolveIcon(e, pack, e._illus || e._mono ? '' : st.icon.prefer);
       if (!x.hit && pack !== mono) { x.hit = await resolveIcon(e, mono, ''); x.fell = true; }
-      if (!x.hit) x.hit = (await resolveIcon(e, 'ph', '')) || (await findIcon(mono, '', 'dot'));
+      // last resorts are marked as fallen too, so their row switches to one look; never a bare dot when a check mark fits
+      if (!x.hit) { x.fell = true; x.hit = (await resolveIcon(e, 'ph', '')) || (await findIcon(mono, '', 'check-circle')) || (await findIcon(mono, '', 'star')) || (await findIcon(mono, '', 'dot')); }
     }));
     // a row that mixes sets switches to the one-colour set
     for (const s of slides) {
@@ -1061,12 +1091,23 @@ export async function composeDeck(deck, opts = {}) {
         if (hit) { used.add(hit.src); picks[i] = hit; return; }
       }
     }));
-    // still nothing that shows the subject: an illustration drawn for it (FLUX.1 schnell on the server), 3 at most
+    // an image made for the slide (FLUX.1 schnell on the server, realistic), as decks made with Gamma have: for every
+    // slot with no photo, and for the large ones (cover, full-page picture, picture + text) unless CLIP saw that the web
+    // photo really shows the subject. 6 per deck at most, the large slots first.
     if (opts.illustrate) {
-      const miss = imgs.map((x, i) => i).filter((i) => !picks[i]).slice(0, 3);
-      await Promise.all(miss.map(async (i) => {
-        const r = await opts.illustrate(imgs[i].want, opts.signal).catch(() => null);
-        if (r?.image) { Object.assign(imgs[i].e, { src: r.image, credit: r.credit }); credits.push({ credit: r.credit, page: 'https://huggingface.co/black-forest-labs/FLUX.1-schnell' }); }
+      const hero = (x) => x.e.w * x.e.h >= W * H * 0.2;
+      const sure = (h) => h && h.clip != null && h.clip >= 0.28;
+      const todo = imgs.map((x, i) => i).filter((i) => !picks[i] || (hero(imgs[i]) && !sure(picks[i])))
+        .sort((a, b) => hero(imgs[b]) - hero(imgs[a])).slice(0, 6);
+      // two at a time (each answer is a large picture: many at once fail on a slow connection), one more try each,
+      // 25 s at most per try: a lost request never holds the deck (the web photo stays)
+      const once = (i) => Promise.race([opts.illustrate(imgs[i].want, opts.signal), new Promise((ok) => setTimeout(() => ok(null), 25000))]).catch(() => null);
+      const queue = [...todo];
+      await Promise.all([0, 1].map(async () => {
+        for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+          const r = (await once(i)) || (await once(i));
+          if (r?.image) { Object.assign(imgs[i].e, { src: r.image, credit: r.credit }); picks[i] = null; credits.push({ credit: r.credit, page: 'https://huggingface.co/black-forest-labs/FLUX.1-schnell' }); }
+        }
       }));
     }
     await Promise.all(picks.map(async (hit, i) => {

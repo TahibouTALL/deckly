@@ -4,7 +4,7 @@ import { TIC_RULES } from './humanize.mjs';
 // Plain data, no DOM: used by the page (kb/compose.js) and by every AI caller (ai-core.mjs).
 // Change it here, raise KB_VERSION, and note the change in docs/ai-kb/CHANGELOG.md.
 
-export const KB_VERSION = '1.10.0';
+export const KB_VERSION = '1.12.0';
 
 // ---------------------------------------------------------------------------------------------
 // 1. Measurements common to the human templates studied (1920 x 1080 canvas)
@@ -141,7 +141,7 @@ export const ROLES = {
   cover: 'opening slide: title (3-7 words), optional subtitle (one line), optional kicker (event / organisation / date)',
   agenda: 'the plan: points = 3 to 6 short section names (title only)',
   section: 'opens a part: title (2-5 words), optional kicker like "Part 2"',
-  statement: 'one strong sentence as title (8-20 words), nothing else; use it for a key message, a definition or a turning point',
+  statement: 'one strong sentence as title (8-20 words); optional image (photo words) when a real scene backs the sentence; use it for a key message, a definition or a turning point',
   points: 'title + 3 to 5 points, each {title: 2-4 words, text: max 12 words, icon}',
   cards: 'title + 3 or 4 points shown as cards with an icon each (services, pillars, values, objectives)',
   process: 'title + 3 to 5 steps in order, each {title: 2-4 words, text: max 12 words, icon}',
@@ -188,7 +188,7 @@ export const WRITING_RULES = [
   'Quotes: only real, well-known quotes with the right author; otherwise do not use the quote role.',
   'Speaker notes ("notes"): 1 or 2 natural sentences the speaker would actually say, with the detail that is not on the slide. Keep the whole answer compact: no field you do not need.',
   'Icons: one simple English noun naming a common pictogram (e.g. "leaf", "users", "shield", "chart", "rocket", "book", "clock", "target", "heart", "globe").',
-  'Photo words ("image"): 1 to 3 English words naming a real scene (e.g. "solar panels", "classroom", "city night"), never an abstract idea.',
+  'Photo words ("image"): 2 to 6 English words naming a real scene (e.g. "solar panels on a roof", "classroom of teenagers", "city at night"), never an abstract idea. When the subject is in a place, name it ("wooden pirogues on a beach in Senegal", "office workers eating lunch in Lagos"): the picture must look like there.',
 ];
 
 // the part of the instructions the AI receives (kept short: the composer does the design)
@@ -221,6 +221,7 @@ Writing rules:
 ${[...WRITING_RULES, ...TIC_RULES].map((r) => '- ' + r).join('\n')}
 - Use a visual role (imagetext, figure, gallery, stats, bignumber, chart, cards, process, timeline) for at least one slide in three, and never the same role three times in a row.
 - As in decks made by people, about one slide in six is mostly a picture with few words (figure or gallery) when the subject has things to show (places, products, people, objects, before / after).
+- About half of the slides carry a picture ("image"), as in decks made by people (49 %): the cover, imagetext, figure, gallery, sections, and statements whose sentence has a scene behind it. Never a picture on stats, chart, table or quiz slides.
 - Photo library categories: ${photoCategories.length ? photoCategories.join(', ') : 'Nature, City, Business, Technology, People, Science, Space, Food, Travel, Abstract'}.
 - Write all visible text in the language requested (or the language of the request).`;
 }

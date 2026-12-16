@@ -208,7 +208,7 @@ export function normalizeDeck(raw, { maxSlides = LIMITS.slides } = {}) {
     if (s.quote) o.quote = str(s.quote, 400);
     if (s.value != null && s.value !== '') o.value = str(s.value, 14);
     if (s.notes) o.notes = str(s.notes, 2000);
-    if (s.image) o.image = str(s.image, 60);
+    if (s.image) o.image = str(s.image, 90);
     if (s.visual) o.visual = str(s.visual, 40);
     const opts = list(s.options || s.choices || s.answers, 4, 90);
     if (opts.length >= 2) { o.options = opts; const k = Number(s.answer ?? s.correct); o.answer = Number.isInteger(k) && k >= 0 && k < opts.length ? k : -1; }

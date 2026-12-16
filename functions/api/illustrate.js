@@ -14,12 +14,15 @@ export async function onRequestPost({ request, env }) {
   // per visitor: 30 an hour (an illustration only fills a slot no photo could)
   const ip = request.headers.get('cf-connecting-ip') || '?', now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
-  if (list.length >= 30) return json(429, { error: 'Too many illustrations this hour.' });
+  if (list.length >= 60) return json(429, { error: 'Too many illustrations this hour.' });
   list.push(now); hits.set(ip, list);
-  const prompt = `${subject}. Editorial illustration for a presentation slide, clean flat colours, soft light, simple composition, no text, no letters, no logos, fully clothed people, family friendly`;
+  // a realistic photograph by default (the slide's picture); "drawing" on request
+  const prompt = b.kind === 'drawing'
+    ? `${subject}. Editorial illustration for a presentation slide, clean flat colours, soft light, simple composition, no text, no letters, no logos, fully clothed people, family friendly`
+    : `${subject}. Realistic documentary photograph, natural light, 35 mm lens, authentic everyday scene, rich but natural colours, sharp subject, no text, no letters, no logos, no watermark, fully clothed people, family friendly`;
   try {
     const r = await env.AI.run(MODEL, { prompt, steps: 4 });
     if (!r?.image) return json(502, { error: 'No image.' });
-    return json(200, { image: 'data:image/jpeg;base64,' + r.image, credit: 'AI illustration · FLUX.1 schnell' });
+    return json(200, { image: 'data:image/jpeg;base64,' + r.image, credit: b.kind === 'drawing' ? 'AI illustration · FLUX.1 schnell' : 'AI image · FLUX.1 schnell' });
   } catch (e) { return json(502, { error: 'Illustration failed: ' + (e?.message || e) }); }
 }
