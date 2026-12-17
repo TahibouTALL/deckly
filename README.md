@@ -40,6 +40,40 @@ Deckly checks at start-up, each time the computer comes back online, and every 4
 
 Installed copies then find the update by themselves.
 
+## Create with AI
+**Create with AI** (home page, File menu, or the AI button) turns one sentence into a finished presentation.
+- The AI only writes the content: plan, titles, points, figures, icon words and photo words.
+- The **knowledge base** builds every slide from rules measured on human-made templates:
+  - [`app/js/kb/knowledge.mjs`](app/js/kb/knowledge.mjs) holds 12 styles, 16 slide roles and the writing rules;
+  - [`app/js/kb/compose.js`](app/js/kb/compose.js) handles layout, rich icons, web photos, animations and layout checks.
+- Changes are logged in [docs/ai-kb/CHANGELOG.md](docs/ai-kb/CHANGELOG.md), and feedback goes in [docs/ai-kb/RETOURS.md](docs/ai-kb/RETOURS.md).
+- AI providers: Anthropic (Claude), Google Gemini and OpenAI. On the desktop app, any OpenAI-compatible API also works.
+  - Desktop: the key is encrypted with Windows (safeStorage) and never reaches the page.
+  - Web: the key stays in the browser, or the site's own server key is used (below).
+- Photos: Openverse and Wikimedia Commons without a key, plus Pexels, Unsplash and Pixabay with a free key
+  (AI settings → Photo sources). Each photo is downloaded into the design with its credit.
+
+## Online version
+`app/` is a static site. The only server code is `/api/ai`, which uses one file for every host:
+[`api/_deckly-ai.mjs`](api/_deckly-ai.mjs).
+- **Cloudflare Pages** (free, commercial use allowed): build output `app`, no build command. `functions/api/ai.js` is used as is.
+- **Vercel**: `vercel.json` is ready. The Hobby plan is non-commercial only.
+- **Local**: `node server.js` serves the site and `/api/ai` on http://localhost:5179.
+
+Server settings, as environment variables:
+
+| Variable | Meaning |
+|---|---|
+| `DECKLY_AI_PROVIDER` | `anthropic`, `gemini`, `openai` or `custom` |
+| `DECKLY_AI_KEY` | the API key (secret) |
+| `DECKLY_AI_MODEL` | optional; each provider has a default |
+| `DECKLY_AI_BASE_URL` | for `custom` (OpenAI-compatible) |
+| `DECKLY_ACCESS_CODE` | optional code users must type |
+| `DECKLY_AI_PER_HOUR` | requests per visitor per hour (default 20) |
+
+Without these variables, visitors can still use their own key.
+To scale to a very large element library at almost no cost, see [docs/ARCHITECTURE-EN-LIGNE.md](docs/ARCHITECTURE-EN-LIGNE.md).
+
 ## Deckly for Claude (the connector)
 
 File → **Connect Claude…** (desktop app). Deckly ships an MCP server (`desktop/mcp.cjs`, plain Node, no dependency) that Claude Desktop or Claude Code run on the person's computer:
@@ -83,6 +117,7 @@ Built by `tools/build-assets.mjs` from npm packages (run `npm install` in `tools
 | Icons | Lucide, Tabler, Phosphor, Solar, Material Symbols (rounded), Fluent UI (24), MingCute, Hugeicons, Remix, Bootstrap, Iconoir, Heroicons, Carbon, Myna UI, TDesign, IconPark, Pixelarticons, Health Icons, Game Icons, Pinhead, Temaki, Maki, Weather Icons | ~60,000 | ISC / MIT / Apache 2.0 / CC0 / CC BY |
 | Illustrations | with icons (17 styles), Fluent UI Color, Flat Color Icons, Glyphs Poly, IconPark colour, Marketeq, Streamline colour sets (plump, freehand, ultimate, kameleon, streamline), Meteocons | ~25,000 | MIT / Apache 2.0 / CC BY 4.0 |
 | Stickers | Fluent Emoji (flat, vector), Fluent Emoji 3D-look (WebP pictures, `app/assets/stickers3d/`), Noto Emoji, Twemoji, Streamline Emojis, Firefox OS Emoji | ~9,000 | MIT / Apache 2.0 / CC BY 4.0 |
+| 3D objects (4 looks) | 3dicons by Vijay Verma (colour, clay, gradient, premium; `app/assets/stickers3d/*-dyn-*.webp`, 3dicons.co) | 476 | CC0 |
 | Flags | Circle Flags, Flag Icons, Tabler Flags | ~1,000 | MIT |
 | Logos | SVG Logos, theSVG Color, Simple Icons, Skill Icons, Devicon, Cryptocurrency Color | ~14,000 | CC0 / MIT (logos are their owners' trademarks) |
 | Shapes | `app/js/shapes.js` (own drawings) | 223 | — |

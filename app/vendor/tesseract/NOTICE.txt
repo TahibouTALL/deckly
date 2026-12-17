@@ -1,0 +1,2 @@
+tesseract.js 6.0.1 and tesseract.js-core (Apache-2.0, see LICENSE.txt). Tesseract OCR engine: Apache-2.0.
+lang/eng and lang/fra: tessdata_best int models (Apache-2.0), via @tesseract.js-data.

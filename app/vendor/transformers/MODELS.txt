@@ -1,0 +1,8 @@
+Models downloaded from Hugging Face on first use (browser cache), all open licences allowing commercial use:
+- Xenova/clip-vit-base-patch32 — OpenAI CLIP, MIT — photo ranking (app/js/clip.js)
+- Xenova/modnet — MODNet, Apache-2.0 — cutting out people (app/js/hfmodels.js)
+- Xenova/swin2SR-lightweight-x2-64 — Swin2SR, Apache-2.0 — doubling small photos (app/js/hfmodels.js)
+Run on Cloudflare Workers AI (server): Mistral Small 3.1 (Apache-2.0: fallback AI, reviewer, image descriptions),
+FLUX.1 schnell (Apache-2.0: illustrations), Whisper large-v3-turbo (MIT: dictation).
+Not used because of their licence: BRIA RMBG 1.4 / 2.0 and NLLB (non-commercial), ISNet and YOLO (AGPL),
+Kokoro TTS in the browser (needs eSpeak NG, GPL-3.0).

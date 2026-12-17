@@ -1,0 +1,220 @@
+{
+ "human": {
+  "decks": 270,
+  "slides": 5343,
+  "slides_per_deck": {
+   "p25": 11.0,
+   "p50": 17.0,
+   "p75": 23.75
+  },
+  "fonts_per_deck": {
+   "p50": 2.0
+  },
+  "colours_per_deck": {
+   "p50": 2.0
+  },
+  "notes_share": 0.126,
+  "notes_words": {
+   "p50": 36.0
+  },
+  "words": {
+   "p25": 9.0,
+   "p50": 28.0,
+   "p75": 57.0
+  },
+  "title_words": {
+   "p25": 2.0,
+   "p50": 4.0,
+   "p75": 6.0
+  },
+  "paragraphs": {
+   "p25": 1.0,
+   "p50": 4.0,
+   "p75": 7.0
+  },
+  "max_par_words": {
+   "p25": 3.0,
+   "p50": 9.0,
+   "p75": 18.0
+  },
+  "body_px": {
+   "p25": 34.0,
+   "p50": 48.0,
+   "p75": 58.05
+  },
+  "title_px": {
+   "p25": 64.0,
+   "p50": 72.0,
+   "p75": 88.0
+  },
+  "sizes_used": {
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 2.0
+  },
+  "pictures": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0
+  },
+  "icons": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "shapes": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "textboxes": {
+   "p25": 2.0,
+   "p50": 3.0,
+   "p75": 4.0
+  },
+  "picture_share": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.27
+  },
+  "left_px": {
+   "p25": 50.59,
+   "p50": 96.0,
+   "p75": 132.0
+  },
+  "top_px": {
+   "p25": 40.0,
+   "p50": 62.08,
+   "p75": 138.33
+  },
+  "coverage": {
+   "p25": 0.41,
+   "p50": 0.61,
+   "p75": 0.75
+  },
+  "share_with_picture": 0.491,
+  "share_photo_background": 0.035,
+  "share_with_icons": 0.137,
+  "share_with_chart": 0.01,
+  "share_with_table": 0.026,
+  "share_text_only": 0.441,
+  "share_title_colon": 0.07,
+  "share_title_question": 0.041,
+  "per_1000_words": {
+   "em_dash": 0.28,
+   "exclamation": 2.04,
+   "emoji": 0.53,
+   "colon": 25.95
+  }
+ },
+ "ai": {
+  "decks": 0,
+  "slides": 0,
+  "slides_per_deck": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "fonts_per_deck": {
+   "p50": null
+  },
+  "colours_per_deck": {
+   "p50": null
+  },
+  "notes_share": 0.0,
+  "notes_words": {
+   "p50": null
+  },
+  "words": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "title_words": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "paragraphs": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "max_par_words": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "body_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "title_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "sizes_used": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "pictures": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "icons": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "shapes": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "textboxes": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "picture_share": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "left_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "top_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "coverage": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "share_with_picture": 0.0,
+  "share_photo_background": 0.0,
+  "share_with_icons": 0.0,
+  "share_with_chart": 0.0,
+  "share_with_table": 0.0,
+  "share_text_only": 0.0,
+  "share_title_colon": 0.0,
+  "share_title_question": 0.0,
+  "per_1000_words": {
+   "em_dash": 0.0,
+   "exclamation": 0.0,
+   "emoji": 0.0,
+   "colon": 0.0
+  }
+ },
+ "ai_words": [],
+ "human_words": []
+}

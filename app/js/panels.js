@@ -1,6 +1,7 @@
 // Left rail + side panel: Design, Elements (shapes, lines, tables, charts, illustrations, stickers, icons, frames,
 // grids, mockups, flags, logos, QR, drawing), Text, Photos, Uploads, Brand, Background, Animate.
 import { state, emit, commit, curSlide, selected, findEl, libAll, libPut, libDel, uid } from './store.js';
+import { searchPhotos } from './webimages.js';
 import { packs, ic, shapeSvg, lucideSvg, iconifySvg, PALETTE, GRADIENTS, PATTERNS, photoUrl, fontCat } from './assets.js';
 import { SHAPES, SHAPE_CATS, FRAME_SHAPES } from './shapes.js';
 import { lib, packsOf, packInfo, loadPack, packLoaded, iconOf, packSvg, isMono, loadNames, searchPackNames, DEFAULT_PACKS, sticker3dUrl, sticker3dCats, recent, remember, styleLabel } from './library.js';
@@ -387,20 +388,10 @@ async function webPhotos(body, q) {
   if (!onlineOk()) { body.insertAdjacentHTML('beforeend', `<div class="online-box">${ic('wifi-off')} ${tr('You are offline — showing only your library. Go online to search the web.')}</div>`); return; }
   body.insertAdjacentHTML('beforeend', sec('From the web (free licences)') + '<div class="spinner" id="webSpin"></div>');
   try {
-    const api = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6'
-      + `&gsrsearch=${encodeURIComponent(q + ' filetype:bitmap')}&gsrlimit=40&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1280`;
-    const data = await (await fetch(api)).json();
+    const res = (await searchPhotos(q, { per: 16 })).map((r) => ({ k: 'webphoto', src: r.src, headers: r.headers, thumb: r.thumb, w: r.w, h: r.h, credit: r.credit, page: r.page }));
     if (query.toLowerCase() !== q || tab !== 'photos') return;
-    const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
-    const res = pages.map((p) => {
-      const ii = p.imageinfo?.[0]; if (!ii || !/jpeg|png/.test(ii.mime)) return null;
-      const md = ii.extmetadata || {}; const lic = (md.LicenseShortName?.value || '').replace(/<[^>]+>/g, '');
-      if (!/cc0|public domain|^cc by(?!-sa)/i.test(lic)) return null;
-      const artist = (md.Artist?.value || '').replace(/<[^>]+>/g, '').trim().slice(0, 60);
-      return { k: 'webphoto', src: ii.thumburl, w: ii.thumbwidth, h: ii.thumbheight, credit: `${artist || 'Wikimedia Commons'} · ${lic}`, page: ii.descriptionurl };
-    }).filter(Boolean);
     $('#webSpin')?.remove();
-    lazyGrid(body, res, 'masonry', (r) => `<button class="tile" title="${esc(r.credit)}" ${item(r)}><img loading="lazy" src="${esc(r.src)}" alt=""><span class="badge">WEB</span></button>`, 40);
+    lazyGrid(body, res, 'masonry', (r) => `<button class="tile" title="${esc(r.credit)}" ${item(r)}><img loading="lazy" src="${esc(r.thumb || r.src)}" alt=""><span class="badge">WEB</span></button>`, 40);
   } catch { $('#webSpin')?.remove(); body.insertAdjacentHTML('beforeend', `<div class="empty-note">${tr('Could not reach the web search.')}</div>`); }
 }
 // extra icons from the web (only sets whose licence allows commercial use)
@@ -561,7 +552,8 @@ function textColorFor() {
 async function keepWebPhoto(it) {
   try {
     toast('Downloading photo…');
-    const blob = await (await fetch(it.src)).blob();
+    const res = await fetch(it.src, { headers: it.headers || {} }); if (!res.ok) throw new Error(res.status);
+    const blob = await res.blob();
     const src = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); });
     libPut({ id: 'web-' + it.src, kind: 'web', t: Date.now(), src, w: it.w, h: it.h, credit: it.credit, page: it.page });
     return src;

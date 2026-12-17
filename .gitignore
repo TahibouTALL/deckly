@@ -3,3 +3,5 @@ tools/*.log
 node_modules/
 dist/
 dist-build.log
+__pycache__/
+*.pyc

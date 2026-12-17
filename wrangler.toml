@@ -1,0 +1,9 @@
+# Cloudflare Pages settings (same as the dashboard's, plus the Workers AI binding).
+# The AI keys and the access code stay secrets in the dashboard: they are not written here.
+name = "deckly"
+pages_build_output_dir = "app"
+compatibility_date = "2026-12-16"
+
+# open models run by Cloudflare: the AI's fallback (api/_deckly-ai.mjs) and generated illustrations (/api/illustrate)
+[ai]
+binding = "AI"
