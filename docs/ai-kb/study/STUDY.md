@@ -69,3 +69,38 @@ Title + text block ≈ 35 % of slides; picture-led slides with under 10 words �
 side by side, a grid, a full photo); title + text + picture to one side ≈ 8 %; charts / tables ≈ 3 %. A thin footer
 (deck name, page number) shows on a large share of content slides. Deckly 1.7.0 adds the "figure" and "gallery" roles
 and a footer motif from these.
+
+## First text-based AI sample (2026-12-17): 250 LLM-written decks
+
+Sinabis 1k (huggingface.co/datasets/sinabis-group/sinabis-1k-synthetic-pptx, CC BY 4.0): 1,010 fictional business
+decks whose text was written by an LLM (Gemma 4 26B-A4B) and drawn with python-pptx. 250 English decks taken at random
+(seed 17), against the 270 human decks of batch 2. Files in ai-sinabis/ (measures, markers, n-grams, sample list).
+Limits: one model, one domain (corporate, energy), a layout engine of its own: only the wording is used, not the layout.
+
+- Wording: AI decks use 39 words per slide (human 28), 7 paragraphs (human 4), em dashes ×3, and speaker notes on every
+  slide where people write them on one slide in eight.
+- Markers found in most AI decks and almost never in human ones (AI decks / human decks): "isn't just X, it's Y"
+  222/250 vs 7/299, signposting in notes ("We will begin by", "Now we move into", "Finally, we will conclude") 247/250
+  vs 0, "this chart illustrates" 136 vs 0, "is designed to" 128 vs 0, rigorous 169 vs 2, massive 170 vs 4, seamless 167
+  vs 2, comprehensive 128 vs 8, proactive 126 vs 4, deep dive 93 vs 1, "every single" 80 vs 0, non-negotiable 72 vs 0,
+  "strict adherence to" 53 vs 0, "the 'why'" 104 vs 0. Full table: ai-sinabis/markers.md.
+- Applied in KB 1.13.0 (humanize.mjs, knowledge.mjs). Not taken: real-time, ensure, critical (legitimate in human decks
+  too, only the instructions discourage them), the domain words (logistics, telemetry, deployment...).
+
+## First French AI sample (2026-12-20): 468 LLM-written French decks
+- AI: OfficeSmith PPTX IR (huggingface.co/datasets/Benitoow/OfficeSmith-PPTX-IR, Apache-2.0), decks written by Qwen3.5-397B-A17B as JSON (titles + texts), 468 French, 490 English. Narrow corpus: every deck answers the same kind of business decision brief, so its frequent words (marge, options, mesurable, SYNTH) come from the briefs and were not taken as tics.
+- Human: 38 French decks from Zenodo10K (CC BY / CC BY-SA / CC0, before 2022-11-30), kept when their text is French (French function words over English, Spanish, Portuguese and Italian ones).
+- Measures in docs/ai-kb/study/ai-officesmith-fr/ (markers.md, summary.json, ngrams-top.txt).
+- Title Case: 90 % of AI French titles ("Analyse de l'Écart de Marge et Contraintes"), 11 % of human ones. Humanize left 8.9 % of them: the small words (de, la, et) diluted its ratio and elided words (d'Écart) were not seen. Now 0.0 %; human titles changed: 115 of 564 (was 122).
+- Decimal point before a unit ("5.5 M€"): AI 2 636 against 2 commas, human 1 against 2. Humanize now writes the comma in French decks (before %, €, M€, millions, points, ans...), never in versions, dates or English decks.
+- Words in AI decks, almost never in human ones: significatif (53/468 decks, 0/38), impératif (141/468, 0/38), stricte (78/468, 1/38), levier (38/468, 0/38), "sous réserve" (222/468, 2/38). "Label : texte" lines: 51 per 1 000 words against 8.7. The classic French tics (au cœur de, incontournable, véritable, il est important de) do not appear in this sample: Qwen in business mode does not use them.
+- Bug found by the human sample: the French elision used \b, which ignores accented letters: "Bibliothèque universitaire" became "Bibliothèqu’universitaire", and Spanish decks got "d’evaluación". Fixed (Unicode boundary, French decks only).
+
+## Real AI products (2026-12-23): Gamma, Skywork, Kimi
+- Slides-Align (huggingface.co/datasets/Yqy6/Slides-Align, MIT): PPTX exported from AI slide tools on 187 topics. 283 decks read (slide XML only); 170 are in English with enough text, the rest is Chinese or drawn as pictures. The markers use 169: Gamma 104, Skywork 44, Kimi 21; one Quark deck left out. Zhipu: 2 decks read, none kept.
+- Human: 201 English decks of the 299 of batch 2 (same filter). They are mostly academic, the AI ones general or business: subject words (market, revenue, consumer) were not taken as tics.
+- Strongest wording gaps, AI / human per 1 000 words: ", -ing" endings (", fostering trust") 3.58 / 0.13; lines opening with an -ing verb 13.8 / 2.9; enhance 3.77 / 0.16; diverse 1.96 / 0.06; "is crucial / essential / vital for" 1.26 / 0.03; utilize 0.81 / 0.02; vital 0.48 / 0.01. Titles "the evolution / rise / future / role / impact of": 83/169 decks, 7/201.
+- The tools differ. Gamma: 7-word titles, no em dash, no "&", a "Thank you" slide in nearly every deck. Skywork: 88 words per slide, em dashes, "not just". Kimi: Title Case and "&" in titles.
+- Em dashes, "not just" and exclamation marks are weak signs here (Gamma: 0 em dash). Human decks also end on "Thank you" (68/201).
+- Text sizes: AI body 24 to 29 px on a 1920 px slide, human 43 px. Deckly's larger text stays.
+- Applied in KB 1.16.0. Files: ai-slidesalign/ (markers.md, structure.json, sample.json); fetch script tools/deck-study/fetch_slidesalign.py.

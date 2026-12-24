@@ -1,0 +1,942 @@
+{
+ "human": {
+  "decks": 270,
+  "slides": 5343,
+  "slides_per_deck": {
+   "p25": 11.0,
+   "p50": 17.0,
+   "p75": 23.75
+  },
+  "fonts_per_deck": {
+   "p50": 2.0
+  },
+  "colours_per_deck": {
+   "p50": 2.0
+  },
+  "notes_share": 0.126,
+  "notes_words": {
+   "p50": 36.0
+  },
+  "words": {
+   "p25": 9.0,
+   "p50": 28.0,
+   "p75": 57.0
+  },
+  "title_words": {
+   "p25": 2.0,
+   "p50": 4.0,
+   "p75": 6.0
+  },
+  "paragraphs": {
+   "p25": 1.0,
+   "p50": 4.0,
+   "p75": 7.0
+  },
+  "max_par_words": {
+   "p25": 3.0,
+   "p50": 9.0,
+   "p75": 18.0
+  },
+  "body_px": {
+   "p25": 34.0,
+   "p50": 48.0,
+   "p75": 58.05
+  },
+  "title_px": {
+   "p25": 64.0,
+   "p50": 72.0,
+   "p75": 88.0
+  },
+  "sizes_used": {
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 2.0
+  },
+  "pictures": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 1.0
+  },
+  "icons": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "shapes": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "textboxes": {
+   "p25": 2.0,
+   "p50": 3.0,
+   "p75": 4.0
+  },
+  "picture_share": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.27
+  },
+  "left_px": {
+   "p25": 50.59,
+   "p50": 96.0,
+   "p75": 132.0
+  },
+  "top_px": {
+   "p25": 40.0,
+   "p50": 62.08,
+   "p75": 138.33
+  },
+  "coverage": {
+   "p25": 0.41,
+   "p50": 0.61,
+   "p75": 0.75
+  },
+  "share_with_picture": 0.491,
+  "share_photo_background": 0.035,
+  "share_with_icons": 0.137,
+  "share_with_chart": 0.01,
+  "share_with_table": 0.026,
+  "share_text_only": 0.441,
+  "share_title_colon": 0.07,
+  "share_title_question": 0.041,
+  "per_1000_words": {
+   "em_dash": 0.28,
+   "exclamation": 2.04,
+   "emoji": 0.53,
+   "colon": 25.95
+  }
+ },
+ "ai": {
+  "decks": 250,
+  "slides": 4462,
+  "slides_per_deck": {
+   "p25": 10.0,
+   "p50": 14.0,
+   "p75": 24.0
+  },
+  "fonts_per_deck": {
+   "p50": 0.0
+  },
+  "colours_per_deck": {
+   "p50": 5.0
+  },
+  "notes_share": 1.0,
+  "notes_words": {
+   "p50": 82.0
+  },
+  "words": {
+   "p25": 16.0,
+   "p50": 39.0,
+   "p75": 55.0
+  },
+  "title_words": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "paragraphs": {
+   "p25": 3.0,
+   "p50": 7.0,
+   "p75": 14.0
+  },
+  "max_par_words": {
+   "p25": 7.0,
+   "p50": 9.0,
+   "p75": 12.0
+  },
+  "body_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "title_px": {
+   "p25": null,
+   "p50": null,
+   "p75": null
+  },
+  "sizes_used": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "pictures": {
+   "p25": 0.0,
+   "p50": 1.0,
+   "p75": 1.0
+  },
+  "icons": {
+   "p25": 0.0,
+   "p50": 0.0,
+   "p75": 0.0
+  },
+  "shapes": {
+   "p25": 1.0,
+   "p50": 2.0,
+   "p75": 4.0
+  },
+  "textboxes": {
+   "p25": 2.0,
+   "p50": 4.0,
+   "p75": 6.0
+  },
+  "picture_share": {
+   "p25": 0.0,
+   "p50": 0.01,
+   "p75": 0.01
+  },
+  "left_px": {
+   "p25": 86.4,
+   "p50": 86.4,
+   "p75": 129.6
+  },
+  "top_px": {
+   "p25": 50.4,
+   "p50": 60.48,
+   "p75": 316.81
+  },
+  "coverage": {
+   "p25": 0.37,
+   "p50": 0.61,
+   "p75": 0.7
+  },
+  "share_with_picture": 0.554,
+  "share_photo_background": 0.0,
+  "share_with_icons": 0.104,
+  "share_with_chart": 0.058,
+  "share_with_table": 0.061,
+  "share_text_only": 0.317,
+  "share_title_colon": 0.0,
+  "share_title_question": 0.0,
+  "per_1000_words": {
+   "em_dash": 0.83,
+   "exclamation": 0.13,
+   "emoji": 5.02,
+   "colon": 24.52
+  }
+ },
+ "ai_words": [
+  {
+   "word": "sinabis",
+   "z": 31.62,
+   "ai": 4552,
+   "human": 0
+  },
+  {
+   "word": "integration",
+   "z": 20.36,
+   "ai": 838,
+   "human": 52
+  },
+  {
+   "word": "technical",
+   "z": 19.81,
+   "ai": 756,
+   "human": 79
+  },
+  {
+   "word": "compliance",
+   "z": 19.21,
+   "ai": 788,
+   "human": 37
+  },
+  {
+   "word": "risk",
+   "z": 18.61,
+   "ai": 732,
+   "human": 36
+  },
+  {
+   "word": "phase",
+   "z": 18.58,
+   "ai": 719,
+   "human": 38
+  },
+  {
+   "word": "slide",
+   "z": 17.78,
+   "ai": 611,
+   "human": 58
+  },
+  {
+   "word": "operational",
+   "z": 17.07,
+   "ai": 718,
+   "human": 19
+  },
+  {
+   "word": "safety",
+   "z": 17.05,
+   "ai": 669,
+   "human": 23
+  },
+  {
+   "word": "via",
+   "z": 16.74,
+   "ai": 542,
+   "human": 64
+  },
+  {
+   "word": "current",
+   "z": 15.87,
+   "ai": 491,
+   "human": 64
+  },
+  {
+   "word": "internal",
+   "z": 15.67,
+   "ai": 475,
+   "human": 55
+  },
+  {
+   "word": "site",
+   "z": 14.68,
+   "ai": 419,
+   "human": 36
+  },
+  {
+   "word": "energy",
+   "z": 14.55,
+   "ai": 409,
+   "human": 41
+  },
+  {
+   "word": "units",
+   "z": 14.32,
+   "ai": 396,
+   "human": 41
+  },
+  {
+   "word": "automated",
+   "z": 14.32,
+   "ai": 442,
+   "human": 20
+  },
+  {
+   "word": "deployment",
+   "z": 14.16,
+   "ai": 727,
+   "human": 4
+  },
+  {
+   "word": "financial",
+   "z": 13.93,
+   "ai": 389,
+   "human": 61
+  },
+  {
+   "word": "cloud",
+   "z": 13.88,
+   "ai": 433,
+   "human": 96
+  },
+  {
+   "word": "target",
+   "z": 13.74,
+   "ai": 373,
+   "human": 54
+  },
+  {
+   "word": "strategic",
+   "z": 13.67,
+   "ai": 411,
+   "human": 17
+  },
+  {
+   "word": "hardware",
+   "z": 13.53,
+   "ai": 408,
+   "human": 16
+  },
+  {
+   "word": "integrity",
+   "z": 13.26,
+   "ai": 387,
+   "human": 16
+  },
+  {
+   "word": "full",
+   "z": 13.12,
+   "ai": 342,
+   "human": 51
+  },
+  {
+   "word": "logistics",
+   "z": 13.11,
+   "ai": 686,
+   "human": 2
+  },
+  {
+   "word": "critical",
+   "z": 13.01,
+   "ai": 327,
+   "human": 36
+  },
+  {
+   "word": "llc",
+   "z": 12.97,
+   "ai": 341,
+   "human": 21
+  },
+  {
+   "word": "protocols",
+   "z": 12.66,
+   "ai": 419,
+   "human": 9
+  },
+  {
+   "word": "roadmap",
+   "z": 12.64,
+   "ai": 356,
+   "human": 14
+  },
+  {
+   "word": "high",
+   "z": 12.53,
+   "ai": 370,
+   "human": 90
+  },
+  {
+   "word": "sensor",
+   "z": 12.45,
+   "ai": 304,
+   "human": 24
+  },
+  {
+   "word": "components",
+   "z": 12.41,
+   "ai": 302,
+   "human": 24
+  },
+  {
+   "word": "during",
+   "z": 12.37,
+   "ai": 332,
+   "human": 68
+  },
+  {
+   "word": "monitoring",
+   "z": 12.25,
+   "ai": 290,
+   "human": 31
+  },
+  {
+   "word": "audit",
+   "z": 12.12,
+   "ai": 493,
+   "human": 4
+  },
+  {
+   "word": "primary",
+   "z": 12.1,
+   "ai": 284,
+   "human": 26
+  },
+  {
+   "word": "solar",
+   "z": 12.03,
+   "ai": 328,
+   "human": 12
+  },
+  {
+   "word": "final",
+   "z": 12.01,
+   "ai": 290,
+   "human": 46
+  },
+  {
+   "word": "transition",
+   "z": 11.95,
+   "ai": 278,
+   "human": 24
+  },
+  {
+   "word": "through",
+   "z": 11.91,
+   "ai": 419,
+   "human": 138
+  },
+  {
+   "word": "standard",
+   "z": 11.85,
+   "ai": 357,
+   "human": 98
+  },
+  {
+   "word": "legacy",
+   "z": 11.85,
+   "ai": 336,
+   "human": 10
+  },
+  {
+   "word": "testing",
+   "z": 11.8,
+   "ai": 301,
+   "human": 61
+  },
+  {
+   "word": "maintenance",
+   "z": 11.68,
+   "ai": 274,
+   "human": 18
+  },
+  {
+   "word": "stability",
+   "z": 11.63,
+   "ai": 269,
+   "human": 19
+  },
+  {
+   "word": "immediate",
+   "z": 11.62,
+   "ai": 331,
+   "human": 9
+  },
+  {
+   "word": "protocol",
+   "z": 11.55,
+   "ai": 258,
+   "human": 29
+  },
+  {
+   "word": "supply",
+   "z": 11.5,
+   "ai": 270,
+   "human": 16
+  },
+  {
+   "word": "lead",
+   "z": 11.46,
+   "ai": 262,
+   "human": 40
+  },
+  {
+   "word": "reporting",
+   "z": 11.39,
+   "ai": 251,
+   "human": 28
+  },
+  {
+   "word": "environmental",
+   "z": 11.36,
+   "ai": 252,
+   "human": 21
+  },
+  {
+   "word": "performance",
+   "z": 11.35,
+   "ai": 288,
+   "human": 63
+  },
+  {
+   "word": "implementation",
+   "z": 11.27,
+   "ai": 310,
+   "human": 80
+  },
+  {
+   "word": "total",
+   "z": 11.22,
+   "ai": 268,
+   "human": 52
+  },
+  {
+   "word": "capital",
+   "z": 11.17,
+   "ai": 270,
+   "human": 12
+  },
+  {
+   "word": "reduction",
+   "z": 11.09,
+   "ai": 239,
+   "human": 21
+  },
+  {
+   "word": "ltd",
+   "z": 11.05,
+   "ai": 359,
+   "human": 5
+  },
+  {
+   "word": "infrastructure",
+   "z": 11.04,
+   "ai": 349,
+   "human": 111
+  },
+  {
+   "word": "ensure",
+   "z": 11.01,
+   "ai": 254,
+   "human": 47
+  },
+  {
+   "word": "certification",
+   "z": 10.91,
+   "ai": 234,
+   "human": 18
+  },
+  {
+   "word": "grid",
+   "z": 10.89,
+   "ai": 304,
+   "human": 7
+  },
+  {
+   "word": "structural",
+   "z": 10.86,
+   "ai": 240,
+   "human": 40
+  },
+  {
+   "word": "installation",
+   "z": 10.76,
+   "ai": 334,
+   "human": 5
+  },
+  {
+   "word": "precision",
+   "z": 10.7,
+   "ai": 228,
+   "human": 16
+  },
+  {
+   "word": "real-time",
+   "z": 10.59,
+   "ai": 463,
+   "human": 1
+  },
+  {
+   "word": "overview",
+   "z": 10.49,
+   "ai": 239,
+   "human": 49
+  },
+  {
+   "word": "impact",
+   "z": 10.48,
+   "ai": 319,
+   "human": 103
+  },
+  {
+   "word": "mandatory",
+   "z": 10.47,
+   "ai": 212,
+   "human": 24
+  },
+  {
+   "word": "month",
+   "z": 10.44,
+   "ai": 287,
+   "human": 6
+  },
+  {
+   "word": "manual",
+   "z": 10.34,
+   "ai": 207,
+   "human": 20
+  },
+  {
+   "word": "thermal",
+   "z": 10.29,
+   "ai": 320,
+   "human": 4
+  },
+  {
+   "word": "validation",
+   "z": 10.22,
+   "ai": 217,
+   "human": 39
+  },
+  {
+   "word": "operations",
+   "z": 10.2,
+   "ai": 201,
+   "human": 21
+  },
+  {
+   "word": "field",
+   "z": 10.07,
+   "ai": 233,
+   "human": 54
+  },
+  {
+   "word": "inc",
+   "z": 10.04,
+   "ai": 199,
+   "human": 15
+  },
+  {
+   "word": "regulatory",
+   "z": 9.9,
+   "ai": 266,
+   "human": 5
+  },
+  {
+   "word": "delivery",
+   "z": 9.82,
+   "ai": 188,
+   "human": 16
+  },
+  {
+   "word": "credit",
+   "z": 9.75,
+   "ai": 185,
+   "human": 23
+  },
+  {
+   "word": "chain",
+   "z": 9.75,
+   "ai": 184,
+   "human": 18
+  },
+  {
+   "word": "procurement",
+   "z": 9.74,
+   "ai": 276,
+   "human": 4
+  }
+ ],
+ "human_words": [
+  {
+   "word": "needs",
+   "z": -7.04,
+   "ai": 16,
+   "human": 112
+  },
+  {
+   "word": "source",
+   "z": -7.1,
+   "ai": 30,
+   "human": 135
+  },
+  {
+   "word": "privacy",
+   "z": -7.23,
+   "ai": 21,
+   "human": 124
+  },
+  {
+   "word": "sharing",
+   "z": -7.25,
+   "ai": 6,
+   "human": 122
+  },
+  {
+   "word": "practices",
+   "z": -7.25,
+   "ai": 6,
+   "human": 122
+  },
+  {
+   "word": "development",
+   "z": -7.3,
+   "ai": 42,
+   "human": 160
+  },
+  {
+   "word": "people",
+   "z": -7.38,
+   "ai": 9,
+   "human": 119
+  },
+  {
+   "word": "international",
+   "z": -7.42,
+   "ai": 36,
+   "human": 153
+  },
+  {
+   "word": "policy",
+   "z": -7.5,
+   "ai": 39,
+   "human": 160
+  },
+  {
+   "word": "based",
+   "z": -7.58,
+   "ai": 55,
+   "human": 189
+  },
+  {
+   "word": "scientific",
+   "z": -7.6,
+   "ai": 9,
+   "human": 127
+  },
+  {
+   "word": "may",
+   "z": -7.71,
+   "ai": 26,
+   "human": 144
+  },
+  {
+   "word": "available",
+   "z": -7.81,
+   "ai": 19,
+   "human": 137
+  },
+  {
+   "word": "repository",
+   "z": -7.98,
+   "ai": 10,
+   "human": 140
+  },
+  {
+   "word": "introduction",
+   "z": -8.03,
+   "ai": 10,
+   "human": 142
+  },
+  {
+   "word": "content",
+   "z": -8.06,
+   "ai": 21,
+   "human": 147
+  },
+  {
+   "word": "online",
+   "z": -8.13,
+   "ai": 7,
+   "human": 156
+  },
+  {
+   "word": "code",
+   "z": -8.35,
+   "ai": 14,
+   "human": 151
+  },
+  {
+   "word": "file",
+   "z": -8.39,
+   "ai": 7,
+   "human": 169
+  },
+  {
+   "word": "resources",
+   "z": -8.42,
+   "ai": 13,
+   "human": 154
+  },
+  {
+   "word": "national",
+   "z": -8.43,
+   "ai": 24,
+   "human": 162
+  },
+  {
+   "word": "need",
+   "z": -8.66,
+   "ai": 29,
+   "human": 176
+  },
+  {
+   "word": "should",
+   "z": -8.67,
+   "ai": 8,
+   "human": 177
+  },
+  {
+   "word": "different",
+   "z": -8.9,
+   "ai": 11,
+   "human": 177
+  },
+  {
+   "word": "community",
+   "z": -8.96,
+   "ai": 38,
+   "human": 199
+  },
+  {
+   "word": "using",
+   "z": -9.25,
+   "ai": 64,
+   "human": 251
+  },
+  {
+   "word": "results",
+   "z": -9.32,
+   "ai": 44,
+   "human": 220
+  },
+  {
+   "word": "rights",
+   "z": -9.33,
+   "ai": 19,
+   "human": 189
+  },
+  {
+   "word": "knowledge",
+   "z": -9.53,
+   "ai": 18,
+   "human": 197
+  },
+  {
+   "word": "used",
+   "z": -9.93,
+   "ai": 21,
+   "human": 214
+  },
+  {
+   "word": "work",
+   "z": -11.74,
+   "ai": 48,
+   "human": 316
+  },
+  {
+   "word": "information",
+   "z": -11.96,
+   "ai": 15,
+   "human": 338
+  },
+  {
+   "word": "learning",
+   "z": -12.32,
+   "ai": 37,
+   "human": 331
+  },
+  {
+   "word": "metadata",
+   "z": -12.85,
+   "ai": 25,
+   "human": 364
+  },
+  {
+   "word": "science",
+   "z": -12.9,
+   "ai": 16,
+   "human": 402
+  },
+  {
+   "word": "use",
+   "z": -12.99,
+   "ai": 97,
+   "human": 446
+  },
+  {
+   "word": "com",
+   "z": -13.86,
+   "ai": 46,
+   "human": 418
+  },
+  {
+   "word": "open",
+   "z": -16.66,
+   "ai": 23,
+   "human": 700
+  },
+  {
+   "word": "research",
+   "z": -19.11,
+   "ai": 21,
+   "human": 1043
+  },
+  {
+   "word": "data",
+   "z": -25.03,
+   "ai": 789,
+   "human": 2353
+  }
+ ]
+}

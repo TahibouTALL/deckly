@@ -42,7 +42,7 @@ export function pickObject(names, word, used = new Set(), { strict = false } = {
   const O = WORDS.objects;
   const free = (n) => !used.has(n) && !/(^|-)(man|woman|person)-/.test(n);
   // 1. the whole word (or its synonym): the same name, or a name that starts with it (phone -> phone-ringing)
-  for (const t of [O[w], ...forms(w)].filter((x) => x && x.length > 2)) {
+  for (const t of [O[w] || O[w.replace(/-/g, ' ')], ...forms(w)].filter((x) => x && x.length > 2)) {
     const hit = names.find((n) => n === t && free(n)) || names.find((n) => n.startsWith(t + '-') && free(n)) || (strict ? null : names.find((n) => n.endsWith('-' + t) && free(n)));
     if (hit) { used.add(hit); return hit; }
   }

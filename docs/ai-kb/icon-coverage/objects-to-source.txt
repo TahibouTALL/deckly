@@ -1,188 +1,73 @@
-server
-gavel
-tablet
-microchip
-forklift
-crane
-drone
-watering can
-container
-pallet
-podium
-webcam
+cell tower
 iceberg
-stamp
-warehouse
-server rack
-desk
-whiteboard
-fiber cable
-cable reel
-cable
-spring
-cube
-rover
+power plug
 pylon
-gas cylinder
-wheelbarrow
-steel beam
-whistle
-vase
-vault
+blueprint roll
+for sale sign
 fingerprint
-data center
+sim card
 laser
 fingerprint scanner
-safe
 modem
-submarine
-blackboard
-easel
-bunsen burner
 pi
-honeycomb
-binoculars
-well
-dam
-lighthouse
-transformer
-electricity meter
-barrel
-tanker
-radiator
-turbine
-pipe
-beehive
-conveyor belt
-anvil
+heat pump
 chisel
-handcuffs
-pyramid
-sword
 loom
-binocular
-jersey
-dumbbell
+kanban board
 dashboard
-funnel
-spotlight
-database
-wallet
-snowball
-market stall
-rack
-mainframe
+hashtag sign
+percent sign
+plant sprout
+id badge
+vacuum tube
 barcode scanner
-cash register
-radar
-usb stick
 firewall
+identity card
 siren
+enigma machine
 poster
 switchboard
 telegraph
 wifi extender
-glucose meter
-defibrillator
-mri scanner
-pillow
-mortar and pestle
-highlighter
-blocks
-signpost
-pendulum
-cannon
+blood drop
 periodic table
+pea plant
 wire
 glacier
-cell model
-protractor
-asteroid
-lunar module
 mars
-space capsule
+fishing net
 chainsaw
-faucet
-compost bin
 air sensor
-chimney
-sandbag
-generator
 inverter
-solar farm
-blade
-offshore platform
-windsock
 reactor
 geiger counter
 hydrogen tank
+fuel cell
 electrolyzer
-smart meter
-waterfall
+kerosene lamp
 sack of flour
-windmill
 soil sensor
 sack of grain
-greenhouse
-barn
+led grow light
 hay bale
-bee smoker
-refrigerator
-hoe
-sprinkler
+milk can
 parcel locker
-gantry crane
-tugboat
-trailer
 gps device
 lidar sensor
-ingot
 blast furnace
 sensor
-gauge
-shipping container
-piston
-pulley
-bearing
 power pylon
-valve
 storage tank
 filament spool
-cement mixer
-excavator
-wooden beam
-scaffold
-truss
-bench
-wooden plank
-roof tile
+engine part
+bridge arch
+ballot paper
+police badge
 witness stand
-paint can
-bookshelf
-armchair
 rug
-doorbell
-sphinx
-obelisk
-column
-chariot
 coal
-tank
-pagoda
 seismograph
-kettlebell
-yoga mat
-jump rope
-torch
+road sign
 javelin
-treadmill
-hoop
-scoreboard
-screen
-vinyl
 costume
-harp
-concert hall
-dome
 blueprint
-spray can

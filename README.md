@@ -117,6 +117,8 @@ Built by `tools/build-assets.mjs` from npm packages (run `npm install` in `tools
 | Icons | Lucide, Tabler, Phosphor, Solar, Material Symbols (rounded), Fluent UI (24), MingCute, Hugeicons, Remix, Bootstrap, Iconoir, Heroicons, Carbon, Myna UI, TDesign, IconPark, Pixelarticons, Health Icons, Game Icons, Pinhead, Temaki, Maki, Weather Icons | ~60,000 | ISC / MIT / Apache 2.0 / CC0 / CC BY |
 | Illustrations | with icons (17 styles), Fluent UI Color, Flat Color Icons, Glyphs Poly, IconPark colour, Marketeq, Streamline colour sets (plump, freehand, ultimate, kameleon, streamline), Meteocons | ~25,000 | MIT / Apache 2.0 / CC BY 4.0 |
 | Stickers | Fluent Emoji (flat, vector), Fluent Emoji 3D-look (WebP pictures, `app/assets/stickers3d/`), Noto Emoji, Twemoji, Streamline Emojis, Firefox OS Emoji | ~9,000 | MIT / Apache 2.0 / CC BY 4.0 |
+| 3D objects (realistic) | 26 Poly Haven model renders (polyhaven.com; `app/assets/stickers3d/`) | 26 | CC0 |
+| 3D objects (Mint) | 144 cut-outs of Mint's CC0 models (mint.gg, github.com/mintdotgg/free-3d-models; AI-generated models; `app/assets/stickers3d/`) | 144 | CC0 |
 | 3D objects (4 looks) | 3dicons by Vijay Verma (colour, clay, gradient, premium; `app/assets/stickers3d/*-dyn-*.webp`, 3dicons.co) | 476 | CC0 |
 | Flags | Circle Flags, Flag Icons, Tabler Flags | ~1,000 | MIT |
 | Logos | SVG Logos, theSVG Color, Simple Icons, Skill Icons, Devicon, Cryptocurrency Color | ~14,000 | CC0 / MIT (logos are their owners' trademarks) |

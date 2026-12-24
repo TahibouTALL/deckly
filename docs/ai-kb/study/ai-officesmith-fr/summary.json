@@ -1,0 +1,64 @@
+{
+ "source_ai": "https://huggingface.co/datasets/Benitoow/OfficeSmith-PPTX-IR (Apache-2.0, Qwen3.5-397B-A17B, synthetic business decision briefs)",
+ "source_human": "Zenodo10K (Forceless/Zenodo10K) records in French, CC BY / CC BY-SA / CC0, uploaded before 2022-11-30",
+ "ai_decks_fr": 468,
+ "human_decks_fr": 38,
+ "ai_titles": 2835,
+ "human_titles": 625,
+ "title_case_share": {
+  "ai": 0.903,
+  "human": 0.106
+ },
+ "decimals": {
+  "ai": {
+   "decimal_point": 2880,
+   "decks_with_point": 466,
+   "decimal_comma": 2
+  },
+  "human": {
+   "decimal_point": 37,
+   "decks_with_point": 13,
+   "decimal_comma": 3
+  }
+ },
+ "human_ids": [
+  "f001.pptx",
+  "f004.pptx",
+  "f006.pptx",
+  "f007.pptx",
+  "f008.pptx",
+  "f009.pptx",
+  "f010.pptx",
+  "f011.pptx",
+  "f013.pptx",
+  "f014.pptx",
+  "f018.pptx",
+  "f019.pptx",
+  "f020.pptx",
+  "f029.pptx",
+  "f030.pptx",
+  "f032.pptx",
+  "f033.pptx",
+  "f041.pptx",
+  "f042.pptx",
+  "f045.pptx",
+  "f046.pptx",
+  "f048.pptx",
+  "f049.pptx",
+  "f050.pptx",
+  "f053.pptx",
+  "f055.pptx",
+  "f056.pptx",
+  "f057.pptx",
+  "f058.pptx",
+  "f063.pptx",
+  "f065.pptx",
+  "f066.pptx",
+  "f067.pptx",
+  "f068.pptx",
+  "f073.pptx",
+  "f074.pptx",
+  "f075.pptx",
+  "f082.pptx"
+ ]
+}

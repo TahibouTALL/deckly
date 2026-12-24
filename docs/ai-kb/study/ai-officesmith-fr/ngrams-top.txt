@@ -1,0 +1,60 @@
+AI decks 468, human decks 38, words AI 119318 human 60411
+synth-	468/468	0/38
+semaines	468/468	0/38
+prochaine étape	468/468	0/38
+l'option	464/468	0/38
+mesurable	463/468	0/38
+l'option b	462/468	0/38
+étape mesurable	461/468	0/38
+prochaine étape mesurable	461/468	0/38
+maximal	459/468	0/38
+marge	459/468	0/38
+budget maximal	459/468	0/38
+niveau de confiance	457/468	0/38
+prochaine	468/468	1/38
+causal	452/468	0/38
+lien causal	451/468	0/38
+estimations	449/468	0/38
+démontré	448/468	0/38
+aucun lien causal	448/468	0/38
+aucun lien	448/468	0/38
+source synth-	445/468	0/38
+des estimations	445/468	0/38
+de marge	445/468	0/38
+d'incertitude	445/468	0/38
+score	457/468	1/38
+de confiance des	442/468	0/38
+confiance des	442/468	0/38
+décision	466/468	2/38
+performance	465/468	2/38
+confiance des estimations	440/468	0/38
+complément d'incertitude	439/468	0/38
+démontré entre	435/468	0/38
+de décision	434/468	0/38
+contraintes	458/468	2/38
+de m	440/468	1/38
+n'est	449/468	2/38
+des options	435/468	1/38
+de confiance	458/468	3/38
+de semaines	421/468	0/38
+délai de	454/468	3/38
+complément	439/468	2/38
+aucun	448/468	3/38
+lien causal n'est	409/468	0/38
+causal n'est	409/468	0/38
+confiance	458/468	4/38
+niveau de	457/468	4/38
+étape	468/468	5/38
+délai de décision	406/468	0/38
+n'est démontré	404/468	0/38
+causal n'est démontré	404/468	0/38
+options	439/468	3/38
+cible	425/468	2/38
+n'est démontré entre	399/468	0/38
+de l'option	396/468	0/38
+points	455/468	5/38
+budget	465/468	6/38
+de points	413/468	2/38
+marge brute	386/468	0/38
+brute	386/468	0/38
+et prochaine étape	379/468	0/38

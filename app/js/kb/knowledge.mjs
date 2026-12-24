@@ -4,7 +4,7 @@ import { TIC_RULES } from './humanize.mjs';
 // Plain data, no DOM: used by the page (kb/compose.js) and by every AI caller (ai-core.mjs).
 // Change it here, raise KB_VERSION, and note the change in docs/ai-kb/CHANGELOG.md.
 
-export const KB_VERSION = '1.12.0';
+export const KB_VERSION = '1.17.0';
 
 // ---------------------------------------------------------------------------------------------
 // 1. Measurements common to the human templates studied (1920 x 1080 canvas)
@@ -17,7 +17,7 @@ export const KB_VERSION = '1.12.0';
 // - A recurring motif (bar under the title, page number, logo mark, running header, corner shape) on every slide.
 // - Backgrounds alternate in a rhythm (light, light, dark or accent) instead of staying identical.
 // - Something visual on at least one slide in three (photo, big number, chart, diagram, icon row).
-// - Elements are aligned on shared edges; numbers (01, 02â€¦) and icons sit in identical containers.
+// - Elements are aligned on shared edges; numbers (01, 02…) and icons sit in identical containers.
 // - Photos are cropped with intent: full-bleed half, circle, rounded rectangle, band, or bleeding off one edge.
 export const GRID = { w: 1920, h: 1080, mx: 120, my: 96, gutter: 40 };
 
@@ -27,7 +27,7 @@ export const GRID = { w: 1920, h: 1080, mx: 120, my: 96, gutter: 40 };
 // colors: bg (main light background), alt (second background for rhythm), dark, accent, accent2, text, muted,
 //         onDark (text on dark / accent), soft (cards, panels), line (rules, borders)
 // head: heading font + case + weight; label: small uppercase labels; body: body font
-// title: how a title is built â€” 'kicker' (small label above), 'highlight' (one word in the accent colour),
+// title: how a title is built — 'kicker' (small label above), 'highlight' (one word in the accent colour),
 //        'bar' (short accent bar under it), 'rule' (thin full-width rule under a tracked label)
 // motifs: decorations drawn on every slide; rhythm: background of each content slide in turn
 // photo: crop + treatment; card: panels; num: how 01/02/03 are drawn
@@ -165,7 +165,7 @@ export const ROLE_NAMES = Object.keys(ROLES);
 // ---------------------------------------------------------------------------------------------
 export const ARCHETYPES = {
   pitch: { name: 'Pitch / fundraising', plan: ['cover', 'statement', 'points', 'imagetext', 'stats', 'process', 'comparison', 'timeline', 'bignumber', 'closing'] },
-  school: { name: 'School or university talk (exposÃ©)', plan: ['cover', 'agenda', 'section', 'imagetext', 'points', 'timeline', 'section', 'cards', 'stats', 'quote', 'statement', 'closing'] },
+  school: { name: 'School or university talk (exposé)', plan: ['cover', 'agenda', 'section', 'imagetext', 'points', 'timeline', 'section', 'cards', 'stats', 'quote', 'statement', 'closing'] },
   report: { name: 'Report / results', plan: ['cover', 'agenda', 'statement', 'stats', 'chart', 'points', 'table', 'comparison', 'process', 'closing'] },
   proposal: { name: 'Project proposal', plan: ['cover', 'agenda', 'statement', 'points', 'cards', 'process', 'timeline', 'stats', 'imagetext', 'closing'] },
   training: { name: 'Training / course / workshop', plan: ['cover', 'agenda', 'section', 'points', 'imagetext', 'process', 'quiz', 'cards', 'section', 'comparison', 'statement', 'quiz', 'closing'] },
@@ -183,17 +183,17 @@ export const WRITING_RULES = [
   'Give one word of a title as "highlight" when a key word deserves the accent colour (exact substring of the title).',
   'Each slide says one thing and holds about 10 to 50 words in all (human decks: 28 words per slide on average). Points are parallel in form (all start with a verb, or all are noun groups).',
   'Plain, concrete words. No filler, no hype, no rhetorical questions in series, no exclamation marks except on the closing slide, no emoji.',
-  'Never use these overused AI phrases (in any language): "in today\'s fast-paced world", "unlock", "delve", "leverage", "game-changer", "revolutionize", "seamless", "cutting-edge", "harness the power", "navigate the landscape", "dans un monde en constante Ã©volution", "rÃ©volutionner", "incontournable", "au cÅ“ur de", "vÃ©ritable levier", "n\'est plus Ã  dÃ©montrer", "plongeons", "boostez".',
-  'Numbers: only figures you are sure of, rounded, with their unit; mark estimates with "â‰ˆ" or "about". If you do not know real figures, choose a role without numbers instead of inventing them.',
+  'Never use these overused AI phrases (in any language): "in today\'s fast-paced world", "unlock", "delve", "leverage", "game-changer", "revolutionize", "seamless", "cutting-edge", "harness the power", "navigate the landscape", "dans un monde en constante évolution", "révolutionner", "incontournable", "au cœur de", "véritable levier", "n\'est plus à démontrer", "plongeons", "boostez", "isn\'t just X, it\'s Y", "rigorous", "massive", "non-negotiable", "deep dive", "every single", "significatif", "il est impératif de", "distinction stricte", "enhance", "fostering", "is crucial for", "plays a vital role", "the evolving landscape of".',
+  'Numbers: only figures you are sure of, rounded, with their unit; mark estimates with "≈" or "about". If you do not know real figures, choose a role without numbers instead of inventing them.',
   'Quotes: only real, well-known quotes with the right author; otherwise do not use the quote role.',
-  'Speaker notes ("notes"): 1 or 2 natural sentences the speaker would actually say, with the detail that is not on the slide. Keep the whole answer compact: no field you do not need.',
+  'Speaker notes ("notes"): 1 or 2 natural sentences the speaker would actually say, with the detail that is not on the slide. Start with that detail: no greeting, no route ("We will begin by", "Now we move into", "This chart illustrates", "Finally, we will conclude"). Keep the whole answer compact: no field you do not need.',
   'Icons: one simple English noun naming a common pictogram (e.g. "leaf", "users", "shield", "chart", "rocket", "book", "clock", "target", "heart", "globe").',
   'Photo words ("image"): 2 to 6 English words naming a real scene (e.g. "solar panels on a roof", "classroom of teenagers", "city at night"), never an abstract idea. When the subject is in a place, name it ("wooden pirogues on a beach in Senegal", "office workers eating lunch in Lagos"): the picture must look like there.',
 ];
 
 // the part of the instructions the AI receives (kept short: the composer does the design)
 export function knowledgePrompt({ photoCategories = [] } = {}) {
-  const styles = STYLE_IDS.map((id) => `- ${id}: ${STYLES[id].mood} â€” for ${STYLES[id].fits}`).join('\n');
+  const styles = STYLE_IDS.map((id) => `- ${id}: ${STYLES[id].mood} — for ${STYLES[id].fits}`).join('\n');
   const roles = ROLE_NAMES.map((r) => `- ${r}: ${ROLES[r]}`).join('\n');
   const plans = Object.entries(ARCHETYPES).map(([k, a]) => `- ${k} (${a.name}): ${a.plan.join(' > ')}`).join('\n');
   return `You write the CONTENT of a presentation for Deckly. A design engine places everything (positions, sizes, colours, fonts, icons, photos, animations), so you never describe layout or design.
