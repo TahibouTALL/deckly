@@ -4,6 +4,56 @@ The knowledge base sits between Deckly and the AI. Its rules come from human-mad
 `app/js/kb/knowledge.mjs` (rules) and `app/js/kb/compose.js` (layout). The AI only writes the content.
 Every decision about positions, sizes, colours, fonts, icons, photos, animations and transitions is taken here.
 
+## 1.18.0 — 2026-12-24 — the designer: the AI thinks, places, looks and corrects
+- Corpus: 400 human decks (Zenodo10K, CC BY 4.0 / CC0), 6197 slides read, 2072 clean 16:9 layouts kept (geometry only):
+  `app/assets/kb/human-layouts.json` + what they teach (margins, title height, text per box, picture share). Credits:
+  `app/assets/kb/human-layouts-credits.csv`. Tools: `tools/corpus/` (fetch, extract, build).
+- `app/js/designer.js`: for each slide, 5 close human layouts are retrieved; the AI picks one, says why, and places every
+  element (`slide.design`); the slides are rendered and the AI looks at them, then fixes what it sees (2 rounds at most).
+  Its reasoning is shown live in the Create with AI window.
+- Server: `/api/ai` modes `design` and `look` (Claude or Gemini, images included); compose.js draws a designed slide
+  (text keeps its size, pushed down under a grown title, blocks under text). Process, timeline, chart, table: old composer.
+- Server AI: Gemini (gemini-3.5-flash) while the Anthropic credit is empty. 10 slides in ~100-115 s.
+
+## 1.17.0 — 2026-12-24 — 144 more 3D objects (CC0) + two-word synonyms work
+- Mint free 3D models (mint.gg, CC0 1.0, models generated with Mint's AI): 144 objects, 192 px WebP, 977 KB: server, solar panel, gavel, hard hat, wind turbine, tablet, microchip, forklift, drone, first aid kit, traffic light, shipping container... 139 from Mint's transparent pictures, 5 rendered from the GLB in Blender.
+- Fix (iconwords.mjs): object synonyms of two words ("server rack", "town hall") were never read, the key was looked up with a hyphen.
+- About 45 object synonyms added or corrected (pump, garden, roof, work... point to the right object; "target" and "goal" pointed to a missing file). Synonym file version 5.
+- 3D objects found: 77 % → 95 % (1389 → 1718 of 1814); Energy 43 → 81 %, Industry 53 → 93 %, Construction 53 → 93 %, Transport 64 → 96 %. The fix alone, without the new pictures: 1421.
+
+## 1.16.0 — 2026-12-23 — tics measured on real Gamma, Skywork and Kimi decks
+- First sample of decks exported by commercial AI slide tools: Slides-Align (Hugging Face, MIT), 169 English decks (Gamma 104, Skywork 44, Kimi 21) against 201 human English decks (docs/ai-kb/study/ai-slidesalign/, STUDY.md).
+- Anti-tic pass: enhance → improve ("enhanced" is kept: fixed terms such as enhanced geothermal systems); "is crucial / vital / pivotal for" → "matters for"; "plays a vital / essential / significant... role in" → "matters for" (also "play" and "played", which gave "matters for" or were missed); "&" → "and" / "et" in titles when the next word is lower case (Marks & Spencer stays).
+- "Future outlook", "Future directions", "Challenges and future directions" count as generic titles (23/169 AI decks, 0/201 human): replaced by the slide's own text, else reported.
+- New report "ing-tails" (", fostering trust" on more than 2 slides): 65/169 AI decks, 1/201 human. Reported only, the text is not cut.
+- Rules: no line opening with an -ing verb (5× the human rate), no vague -ing ending (27×), no "The evolution / rise / future of" titles, words to avoid.
+
+## 1.15.1 — 2026-12-22 — 7 more 3D objects (CC0) + 13 object synonyms
+- Poly Haven renders (polyhaven.com, CC0), 192 px WebP: chalkboard, spray can, spotlight (searchlight), torch, metal rack, cement bag, multimeter. Kits of loose parts (flood lights, cables) and objects too thin to read (katana, gas mask) were left out.
+- 13 object synonyms (blackboard, easel → chalkboard; rack; gauge, electricity meter → multimeter; paint can; sword; jersey; radar; market stall; wallet; cement; spotlight). Synonym file version 4.
+- 3D objects found: 76 % → 77 % (1370 → 1389 of 1814); Industry 50 → 53 %, Construction 52 → 53 %.
+
+## 1.15.0 — 2026-12-21 — 19 more 3D objects (CC0)
+- Poly Haven model renders (polyhaven.com, CC0), 192 px WebP in app/assets/stickers3d/: watering can, plastic container, office desk, vase, Bunsen burner, binoculars, barrel, shelf rack, cash register, pillows, cannon, generator, sprinkler, bench, bookshelf, armchair, gas cylinder, pull-down screen, gantry crane. Realistic look, unlike the glossy emoji objects.
+- 3D objects found: 73 % → 76 % (Energy 34 → 43 %, Industry 46 → 50 %, Construction 47 → 52 %).
+
+## 1.14.0 — 2026-12-20 — French AI tics measured on 468 decks
+- First French AI sample: OfficeSmith PPTX IR (Hugging Face, Apache-2.0, written by Qwen3.5), 468 French decks against 38 human French decks from Zenodo10K (docs/ai-kb/study/ai-officesmith-fr/, STUDY.md).
+- French Title Case to sentence case: small words (de, la, et, of, the) and single letters no longer count, elided words (d'Écart) are lowered. AI French titles left in Title Case: 8.9 % → 0 %; fewer human titles touched (122 → 115 of 564).
+- Decimal comma in French decks before a unit ("5.5 M€" → "5,5 M€"; AI 2 636 points / 2 commas, human 1 / 2). The deck's language is guessed when not given.
+- "Il est impératif de" → "il faut". Rules: French sentence-case titles, decimal comma, avoid significatif, impératif, stricte, levier, "sous réserve de", not every line "Label : ...".
+- Fix: the French elision cut words with an accent ("Bibliothèque universitaire" → "Bibliothèqu’universitaire") and ran on Spanish decks ("d’evaluación"); now a Unicode boundary, French decks only.
+
+## 1.13.0 — 2026-12-17 — AI tics measured on 250 LLM-written decks
+- First text-based AI sample: Sinabis 1k (Hugging Face, CC BY 4.0, written by Gemma 4), 250 English decks against 270 human decks (docs/ai-kb/study/ai-sinabis/, STUDY.md).
+- Anti-tic pass: new rewrites for the markers found in most AI decks and almost never in human ones: "isn't just X, it's Y" (222/250 vs 7/299) becomes "is X and Y"; rigorous, massive, every single, non-negotiable, high-stakes, deep dive, comprehensive, strict adherence to, operational excellence, "we will dive into", "this chart illustrates".
+- Speaker notes now go through the same pass (the notes held most tics: "isn't just" 17× the slide rate) and the rules ask notes without greeting or signposting ("We will begin by", "Finally, we will conclude": 247/250 AI decks, 0 human).
+- Fix: six lines of knowledge.mjs were double-encoded (UTF-8 read as Windows-1252): the AI was told to avoid "rÃ©volutionner" and "au cÅ“ur de" instead of the French words, "â‰ˆ" for ≈, "â€”" in the style list.
+
+## 1.12.1 — 2026-12-17 — Claude Opus 5.5 writes the decks
+- The main AI is Claude Opus 5.5 at effort "high" (was Sonnet 5.5): the deck's content and design choices get more thought. Measured: 31 s for a 10-slide pitch instead of 14 s; $4 / $20 per million tokens instead of $2 / $10 (about $0.15 of AI per deck).
+- The Test button prefers an Opus model when a member's own key lists one.
+
 ## 1.12.0 — 2026-12-16 — pictures like Gamma
 - About half of the slides carry a picture (human decks: 49 %); statements may have one (new layout "photo": the sentence beside a large picture).
 - A cover asked with a picture always shows it: styles whose cover has none take the full-picture cover (dark) or split (light). Full-picture cover rebuilt: gradient toward the bottom, title and subtitle stacked from the bottom (they overlapped).

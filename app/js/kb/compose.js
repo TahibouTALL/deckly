@@ -397,6 +397,50 @@ V.cover = {
   },
 };
 const ctx0 = (s) => s.title || 'abstract';
+
+// ---------- the designer's slides: the AI chose a human reference and placed each element itself ----------
+// s.design = { bg: 'bg'|'alt'|'soft'|'dark'|'accent', ref: '<human layout id>', els: [{ r, box: [x, y, w, h] (0-1),
+//   text, bullets: [...], want, align, fill, size: 'xl'|'l'|'m'|'s' }] }. The composer only draws and checks:
+// text is fitted inside its box (never runs out), colours come from the deck's style.
+const SIZE = { title: { xl: 132, l: 96, m: 72, s: 56 }, subtitle: { xl: 56, l: 48, m: 42, s: 36 }, body: { xl: 50, l: 44, m: 40, s: 34 }, number: { xl: 260, l: 190, m: 140, s: 100 }, label: { xl: 30, l: 26, m: 22, s: 20 }, quote: { xl: 80, l: 64, m: 52, s: 44 } };
+const FILL = (c, f) => ({ accent: c.accentFill, soft: c.soft, dark: '#111418', line: c.line, accent2: c.accent2 }[f]);
+function designEls(st, s, c) {
+  const els = [];
+  for (const e of (s.design?.els || []).slice(0, 12)) {
+    const b = (e.box || []).map(Number);
+    if (b.length !== 4 || b.some((v) => !Number.isFinite(v))) continue;
+    const x = Math.round(Math.max(0, Math.min(1, b[0])) * W), y = Math.round(Math.max(0, Math.min(1, b[1])) * H);
+    const w = Math.round(Math.max(0.02, Math.min(1 - b[0], b[2])) * W), h = Math.round(Math.max(0.02, Math.min(1 - b[1], b[3])) * H);
+    const sz = (k) => SIZE[k][e.size] || SIZE[k].l;
+    const fill = FILL(c, e.fill);
+    // text on a filled shape or on a picture: the colour that reads on it
+    const on = fill ? palette({ ...st, colors: { ...st.colors, bg: fill } }, 'bg') : c;
+    const align = ['left', 'center', 'right'].includes(e.align) ? e.align : 'left';
+    if (e.r === 'image') { els.push(IMG(String(e.want || s.image || s.title || 'abstract'), x, y, w, h, { radius: st.photo.radius || 0, filters: pf(st) })); continue; }
+    if (e.r === 'shape') { if (fill) els.push(R(e.round ? 'circle' : 'rect', x, y, w, h, fill, { radius: e.round ? undefined : st.card?.radius || 0, r: 'deco' })); continue; }
+    if (e.r === 'line') { els.push(L(x, y, x + w, y + Math.max(0, h - 4), c.accent, { width: 4 })); continue; }
+    const text = e.bullets?.length ? '' : String(e.text || '').trim();
+    if (!text && !e.bullets?.length) continue;
+    const col = e.color === 'accent' ? c.accent : e.color === 'muted' ? on.muted : on.text;
+    if (e.r === 'title') els.push(T(caseOf(st, text), x, y, w, sz('title'), { font: st.head.font, bold: st.head.bold, spacing: st.head.spacing, lh: st.head.lh || 1.05, color: col, align, maxH: H - 50 - y, min: Math.round(sz('title') * 0.7), r: 'title' }));
+    else if (e.r === 'number') els.push(T(text, x, y, w, sz('number'), { font: st.head.font, bold: true, spacing: -3, lh: 1, color: e.color ? col : c.accent, align, maxLines: 1, min: Math.round(sz('number') * 0.6), r: 'stat' }));
+    else if (e.r === 'label') els.push(label(st, c, text, x, y, w, { color: e.color ? col : c.accent, align }));
+    else if (e.r === 'quote') els.push(T(text, x, y, w, sz('quote'), { font: /Serif|Playfair|Fraunces/.test(st.head.font) ? st.head.font : 'Playfair Display', italic: true, lh: 1.3, color: col, align, maxH: H - 50 - y, min: Math.round(sz('quote') * 0.75), r: 'title' }));
+    else {
+      const html = e.bullets?.length ? e.bullets.slice(0, 7).map((t) => '• ' + esc(String(t))).join('<br>') : undefined;
+      const t = html ? e.bullets.slice(0, 7).map((x) => '• ' + x).join('\n') : text;
+      els.push(T(t, x, y, w, e.r === 'subtitle' ? sz('subtitle') : sz('body'), { html, font: st.body.font, lh: st.body.lh, color: e.r === 'subtitle' ? (e.color ? col : on.muted) : col, align, maxH: H - 50 - y, min: 30, r: 'text' }));
+    }
+  }
+  // text keeps its size, so a title that grew pushes down the text under it in the same column (never text over text)
+  const texts = els.filter((e) => e.type === 'text').sort((p, q) => p.y - q.y);
+  texts.forEach((t, k) => {
+    for (const u of texts.slice(0, k)) if (u.x < t.x + t.w && t.x < u.x + u.w && u.y <= t.y && u.y + u.h + 20 > t.y) t.y = u.y + u.h + 28;
+  });
+  // blocks and pictures under the text, whatever order the AI wrote them in
+  const z = (e) => (e.type === 'shape' ? 0 : e.type === 'image' ? 1 : e.type === 'line' ? 2 : 3);
+  return els.map((e, k) => [e, k]).sort((a, b) => z(a[0]) - z(b[0]) || a[1] - b[1]).map((x) => x[0]);
+}
 V.closing = V.cover;
 
 V.section = {
@@ -990,6 +1034,7 @@ export async function composeDeck(deck, opts = {}) {
     else if (role === 'section') key = { k: { accent: 'accent', dark: 'dark', alt: 'alt', image: 'dark', fullImage: 'dark', darkCenter: 'bg', quiet: 'alt' }[st.section] || 'dark', n: i };
     else { key = { k: st.rhythm[content % st.rhythm.length], n: i }; content++; }
     if (role === 'quote' && !st.colors[key.k]) key.k = 'soft';
+    if (s.design?.els?.length && st.colors[s.design.bg] && ['bg', 'alt', 'soft', 'dark', 'accent'].includes(s.design.bg)) key = { k: s.design.bg, n: i };
     const c = palette(st, key.k);
     // variant: the style's preference, rotated each time the role comes back
     const variants = V[role];
@@ -1013,16 +1058,18 @@ export async function composeDeck(deck, opts = {}) {
     ctx.n = i;
     ctx.dense = ['table', 'chart'].includes(role) || (role === 'points' && (s.points || []).length >= 5);
     let els;
-    try { els = variants[vname](st, s, c, ctx); } catch (e) { console.error('compose', role, vname, e); els = V.statement.left(st, { title: s.title || s.text || '' }, c, ctx); }
+    if (s.design?.els?.length) vname = 'design';
+    if (vname === 'design') { els = designEls(st, s, c); if (els.length < 1) { vname = Object.keys(variants)[0]; els = null; } }
+    if (!els) try { els = variants[vname](st, s, c, ctx); } catch (e) { console.error('compose', role, vname, e); els = V.statement.left(st, { title: s.title || s.text || '' }, c, ctx); }
     if (role === 'closing' && s.contact) {
       // bottom left, or top right when the cover layout already uses the bottom band
       const busy = els.some((e) => e.type === 'text' && e.y + e.h > H - 190 && e.x < M + 1000);
       els.push(busy ? body(st, c, s.contact, W - M - 900, 56, 900, { align: 'right', color: c.text, maxLines: 1 }) : body(st, c, s.contact, M, H - 160, 1000, { color: c.text, maxLines: 2 }));
     }
     const slide = newSlide(background(st, key));
-    slide.elements = [...motifs(st, c, ctx, role), ...els];
+    slide.elements = vname === 'design' ? els : [...motifs(st, c, ctx, role), ...els];
     if (s.notes) slide.notes = s.notes;
-    balance(slide.elements, role);
+    if (vname !== 'design') balance(slide.elements, role);
     choreograph(st, slide.elements, role);
     const tr = TRANSITIONS[st.motion.transition] ? st.motion.transition : 'fade';
     if (i > 0) slide.transition = { type: tr, dur: TRANSITIONS[tr].dur, dir: TRANSITIONS[tr].dirs };

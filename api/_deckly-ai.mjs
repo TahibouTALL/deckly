@@ -7,7 +7,7 @@
 //   DECKLY_ACCESS_CODE  optional but recommended online: people type this code once before using the AI
 //   DECKLY_AI_PER_HOUR  optional: requests per hour and per visitor (default 20)
 import { timingSafeEqual, createHash } from 'node:crypto';
-import { generateDeck, PROVIDERS, LIMITS, AiError } from '../app/js/ai-core.mjs';
+import { generateDeck, designDeck, lookDeck, PROVIDERS, LIMITS, AiError } from '../app/js/ai-core.mjs';
 
 // settings come from process.env (Node, Vercel) or from the platform's env object (Cloudflare: setEnv(context.env))
 let ENV = typeof process !== 'undefined' ? process.env : {};
@@ -26,8 +26,8 @@ const sameCode = (a, b) => { const h = (s) => createHash('sha256').update(String
 
 // per-visitor limit (kept in memory: per server instance, enough to stop a runaway page or a careless script)
 const hits = new Map();
-function allowed(ip) {
-  const per = Math.max(1, +env('DECKLY_AI_PER_HOUR') || 20), now = Date.now();
+function allowed(ip, times = 1) {
+  const per = Math.max(1, +env('DECKLY_AI_PER_HOUR') || 20) * times, now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < 3600e3);
   if (list.length >= per) { hits.set(ip, list); return false; }
   list.push(now); hits.set(ip, list);
@@ -45,6 +45,22 @@ export async function handleAi(method, body, ip = '?') {
   if (!enabled(cfg)) return { status: 503, body: { error: 'The AI is not set up on this server.', code: 'disabled' } };
   if (!body || typeof body !== 'object') return { status: 400, body: { error: 'Bad request', code: 'bad' } };
   if (code && !sameCode(body.code || '', code)) return { status: 401, body: { error: 'Wrong or missing access code.', code: 'access' } };
+  // the designer's two steps (think + place, then look + fix): Claude only (vision), 3 calls per deck at most
+  if (body.mode === 'design' || body.mode === 'look') {
+    if (!keyed(cfg) || !['anthropic', 'gemini'].includes(cfg.provider)) return { status: 409, body: { error: 'The designer needs Claude or Gemini on the server.', code: 'disabled' } };
+    const slides = Array.isArray(body.slides) ? body.slides.slice(0, 40) : [];
+    if (!slides.length) return { status: 400, body: { error: 'Bad request', code: 'bad' } };
+    if (body.mode === 'look' && slides.some((x) => !/^data:image\/(jpeg|png);base64,/.test(String(x.image || '')) || String(x.image).length > 450000)) return { status: 400, body: { error: 'Bad images.', code: 'bad' } };
+    if (!allowed('d:' + ip, 3)) return { status: 429, body: { error: 'Too many requests this hour. Try again later.', code: 'quota' } };
+    try {
+      const req = { title: String(body.title || '').slice(0, 200), language: String(body.language || '').slice(0, 40), uiLanguage: String(body.uiLanguage || '').slice(0, 40), learned: body.learned && typeof body.learned === 'object' ? body.learned : {}, slides };
+      return { status: 200, body: body.mode === 'design' ? await designDeck(cfg, req) : await lookDeck(cfg, req) };
+    } catch (e) {
+      const c = e instanceof AiError ? e.code : 'http';
+      console.error('[deckly designer]', c, e.message);
+      return { status: STATUS[c] || 502, body: { error: e.message, code: c } };
+    }
+  }
   const prompt = String(body.prompt || '').trim();
   const source = String(body.source || '').slice(0, LIMITS.source);
   if (prompt.length < 3 && source.trim().length < 20) return { status: 400, body: { error: 'Describe the presentation you want.', code: 'bad' } };

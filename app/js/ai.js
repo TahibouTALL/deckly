@@ -154,6 +154,7 @@ async function run(req) {
   const target = req.add ? state.doc : null;
   modal(`<h3>${ic('sparkles')} ${tr('Create with AI')}</h3>
     <div class="ai-wait"><div class="spinner"></div><b>${tr('The AI is writing your slides…')}</b><small id="aiElapsed">${tr('Usually 20 to 60 seconds.')}</small></div>
+    <ol id="aiJournal" class="ai-journal" hidden style="max-height:260px;overflow:auto;margin:10px 0;padding-left:18px;font-size:13px;line-height:1.45;text-align:left"></ol>
     <div style="text-align:right"><button class="btn ghost" id="aiStop">${tr('Cancel')}</button></div>`, { width: 460 });
   const tick = setInterval(() => { const el = document.querySelector('#aiElapsed'); if (el) el.textContent = tr('{s} s — usually 20 to 60 seconds.', { s: Math.round((Date.now() - started) / 1000) }); }, 1000);
   let cancelled = false;
@@ -188,13 +189,34 @@ async function run(req) {
       closeModal(); toast(tr('{n} slides added', { n: out.slides.length }));
     } else {
       const d = newDoc(1920, 1080, deck.title);
+      const say = (t) => { const b = document.querySelector('.ai-wait b'); if (b) b.textContent = t; };
+      // the designer (site's server with Claude): thinks about each slide from the human references, places it,
+      // then looks at the result and corrects it; its reasoning is shown in the window
+      const journal = [];
+      const note = (t) => { journal.push(t); const ol = document.querySelector('#aiJournal'); if (ol) { ol.hidden = false; ol.insertAdjacentHTML('beforeend', `<li>${esc(t)}</li>`); ol.scrollTop = ol.scrollHeight; } };
+      let designer = null, refs = null;
+      if (illustrate) {
+        say(tr('The AI is thinking about each slide…'));
+        try { designer = await import('./designer.js'); refs = (await designer.thinkDesign(deck, { code: webCfg().code || '', note }))?.refs || null; }
+        catch (e) { console.info('[Deckly designer] skipped:', e.message); }
+      }
+      if (refs) say(tr('Placing the slides…'));
       const out = await composeDeck(deck, { style: req.style || deck.style, w: d.w, h: d.h, brand: deck.title, illustrate, tint: !req.style });
       d.slides = out.slides; d.theme = out.theme;
       d.ai = { kb: out.kb, style: out.style, plan: deck.plan || null, prompt: req.prompt.slice(0, 500), source: req.sourceName || undefined, issues: out.report.length, engine: deck.engine || (deck.fallback ? 'open-fallback' : undefined), ticsFixed: deck.fixed || 0, tics: deck.tics || [] };
       if (out.report.length) console.info('[Deckly AI] layout check', out.report);
       // the site's own server: its reviewer (an open vision model) scores every slide and re-lays the weak ones (60 s at most)
+      if (refs && Object.keys(refs).length) {
+        say(tr('The AI is looking at each slide…'));
+        const opts = { style: out.style, w: d.w, h: d.h, brand: deck.title, illustrate, tint: !req.style };
+        const recompose = async (idx) => (await composeDeck({ ...deck, slides: idx.map((i) => deck.slides[i]) }, opts)).slides;
+        const fixed = await Promise.race([
+          designer.lookAndFix(d, deck, refs, recompose, { code: webCfg().code || '', note }).catch((e) => { console.info('[Deckly designer] look skipped:', e.message); return []; }),
+          new Promise((r) => setTimeout(() => r([]), 150000)),
+        ]);
+        d.ai.designer = { refs, fixed, journal };
+      }
       if (illustrate) {
-        const say = (t) => { const b = document.querySelector('.ai-wait b'); if (b) b.textContent = t; };
         const { polishDeck } = await import('./judge.js');
         const j = await Promise.race([
           polishDeck(d, deck, { style: out.style, w: d.w, h: d.h, brand: deck.title, tint: !req.style }, { code: webCfg().code || '', onStep: (s) => say(s === 'review' ? tr('Reviewing each slide…') : tr('Improving the weakest slides…')) }),

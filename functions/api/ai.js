@@ -8,6 +8,6 @@ export async function onRequestGet({ request, env }) { setEnv(env); return out(a
 export async function onRequestPost({ request, env }) {
   setEnv(env);
   let body = null;
-  try { const text = await request.text(); if (text.length > 64e3) return out({ status: 413, body: { error: 'Request too large' } }); body = JSON.parse(text); } catch { /* bad JSON */ }
+  try { const text = await request.text(); if (text.length > 6e6) return out({ status: 413, body: { error: 'Request too large' } }); /* the designer sends the rendered slides */ body = JSON.parse(text); } catch { /* bad JSON */ }
   return out(await handleAi('POST', body, ipOf(request)));
 }

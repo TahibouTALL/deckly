@@ -2,7 +2,7 @@
 // Plain ES module, no DOM: the page, the desktop app (desktop/main.cjs) and the online server (api/ai.mjs, server.js) all use it.
 
 export const PROVIDERS = {
-  anthropic: { name: 'Claude (Anthropic)', model: 'claude-sonnet-5-5', keyHint: 'sk-ant-…', web: true },
+  anthropic: { name: 'Claude (Anthropic)', model: 'claude-opus-5-5', keyHint: 'sk-ant-…', web: true },
   gemini: { name: 'Gemini (Google)', model: 'gemini-3.5-flash', keyHint: 'AIza…', web: true },
   openai: { name: 'OpenAI', model: '', keyHint: 'sk-…', web: true },
   custom: { name: 'OpenAI-compatible (Mistral, Groq, OpenRouter, DeepSeek, Ollama, your own…)', model: '', keyHint: '', web: false },
@@ -121,12 +121,15 @@ export async function complete(cfg, { system, user, maxTokens = LIMITS.maxTokens
   const base = endpoint(cfg), model = cfg.model || PROVIDERS[cfg.provider]?.model;
   if (!model) throw new AiError('model', 'Choose a model in the AI settings (the Test button lists the ones your key can use).');
   if (cfg.provider === 'anthropic') {
-    const r = await request(`${base}/messages`, { method: 'POST', headers: headers(cfg, browser), body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }] }) }, signal);
+    // Claude 5 models think before they answer: effort "high" buys a better-written, better-designed deck
+    // (Opus 5.5 defaults to "medium"); older models do not accept the field
+    const effort = /claude-(opus|sonnet|haiku)-5|fable|mythos/.test(model) ? { output_config: { effort: 'high' } } : {};
+    const r = await request(`${base}/messages`, { method: 'POST', headers: headers(cfg, browser), body: JSON.stringify({ model, max_tokens: maxTokens, system, messages: [{ role: 'user', content: user }], ...effort }) }, signal);
     if (r.stop_reason === 'refusal') throw new AiError('refused', 'The AI declined this request.');
     return { text: (r.content || []).filter((c) => c.type === 'text').map((c) => c.text).join(''), truncated: r.stop_reason === 'max_tokens', model };
   }
   if (cfg.provider === 'gemini') {
-    const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [{ text: user }] }], generationConfig: { maxOutputTokens: maxTokens, ...(json ? { responseMimeType: 'application/json' } : {}) } };
+    const body = { systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: Array.isArray(user) ? user.map((c) => (c.type === 'image' ? { inlineData: { mimeType: c.source.media_type, data: c.source.data } } : { text: c.text })) : [{ text: user }] }], generationConfig: { maxOutputTokens: maxTokens, ...(json ? { responseMimeType: 'application/json' } : {}) } };
     const r = await request(`${base}/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', headers: headers(cfg, browser), body: JSON.stringify(body) }, signal);
     const cand = r.candidates?.[0];
     if (!cand) throw new AiError('refused', `The AI gave no answer${r.promptFeedback?.blockReason ? ` (${r.promptFeedback.blockReason})` : ''}.`);
@@ -171,7 +174,7 @@ export async function listModels(cfg, { signal, browser = false } = {}) {
 // a sensible default among the listed models
 export function pickModel(provider, ids, current) {
   if (current && ids.includes(current)) return current;
-  const pref = { anthropic: [/sonnet/, /opus/, /haiku/], gemini: [/^gemini-[\d.]+-flash$/, /flash(?!.*lite)/, /pro/], openai: [/mini/, /^gpt/], custom: [/./] }[provider] || [/./];
+  const pref = { anthropic: [/opus/, /sonnet/, /haiku/], gemini: [/^gemini-[\d.]+-flash$/, /flash(?!.*lite)/, /pro/], openai: [/mini/, /^gpt/], custom: [/./] }[provider] || [/./];
   for (const re of pref) { const hit = ids.find((n) => re.test(n)); if (hit) return hit; }
   return ids[0] || current || '';
 }
@@ -294,4 +297,93 @@ export async function generateDeck(cfg, req, { signal, browser = false } = {}) {
   if (!raw?.slides?.length) throw new AiError('format', 'The AI did not return slides. Try again or rephrase the request.');
   const deck = normalizeDeck(raw);
   return { ...deck, model, truncated };
+}
+
+// ======================= THE DESIGNER: thinks, places, looks, corrects =======================
+// Step 2 of "Create with AI" when the deck is made on the site's server with Claude: for each slide the designer
+// reads the human-made slides closest to it (geometry learned from ~400 real decks, app/assets/kb/human-layouts.json),
+// says what it puts where and why, and places every element itself. Then it looks at the rendered slides and fixes
+// what it sees. Its reasoning is shown to the person while the deck is being made.
+const DESIGN_SYSTEM = `You are a senior presentation designer. You never invent a layout out of nothing: every decision is based on
+the human-made slides you are given (real decks made by people, reduced to their geometry) and on the statistics
+learned from those decks. Your goal: slides nobody could tell were made by an AI.
+
+How you work, slide by slide:
+1. Read the slide's content and its 3 to 6 human references. Each reference is a list of [role, x, y, w, h, chars]
+   with boxes in fractions of the slide (0 to 1, 16:9). Pick the ONE reference whose structure fits the content best.
+2. Think like a designer, in a few short sentences, in the language asked for: what the slide must say, which
+   reference you take and why, what you place where, what you change from the reference and why (more text, an extra
+   picture, a bigger number...). Name the reference id.
+3. Place the elements: keep the reference's proportions, margins and alignment; adapt only what the content needs.
+   Follow the learned statistics (margins, title height, how often titles are centred, how much text a box holds).
+   Vary the references across the deck: never the same reference twice, never the same structure three slides in a row.
+
+Rules for the elements:
+- roles: "title", "subtitle", "body" (text or "bullets"), "number" (a big figure), "label" (a small upper-case tag),
+  "quote", "image" (with "want": 2-6 English words naming what the picture shows, the real place or thing),
+  "shape" (a coloured block, "fill": "accent" | "soft" | "dark" | "accent2"; "round": true for a circle), "line".
+- "box": [x, y, w, h] in fractions of the slide; keep at least 0.04 from the edges for text; text boxes never overlap
+  each other; text on a picture only over a "shape" placed between them, or not at all.
+- "size": "xl" | "l" | "m" | "s" (the composer fits the text inside its box and never lets it run out).
+- "align": "left" | "center" | "right"; "color": "accent" | "muted" (optional).
+- Use the slide's own words (you may shorten them; never add facts). Keep body text short: humans write ~65
+  characters per text box. Bullets: 2 to 5, short.
+- "bg": the slide background: "bg" (light), "alt", "soft", "dark" or "accent". Use dark/accent rarely, for rhythm.
+- Text keeps its size: a box only says where the text starts and how wide it is; text never shrinks to fit a small box.
+  Size boxes for text at that size (a body line holds ~45 characters per 0.45 of width at "l"; a line is ~0.06 high).
+- Fill the slide like a designer: no empty bottom half. When the content is short, make it bigger ("xl" title,
+  larger picture) or add a "shape" (a soft block behind a column, an accent band) as the human references do.
+- Pictures are big: at least 0.35 of the slide when there is one, often full height on one side (bleeding to the edge).
+- Columns and cards: put each column on a soft "shape" block (a card) with its text inside, padding ~0.03.
+
+Answer with JSON only:
+{"brief": "<2 sentences: the deck's art direction, based on what the human decks taught you>",
+ "slides": [{"i": <index>, "ref": "<reference id>", "think": "<your reasoning>", "design": {"bg": "...", "els": [{"r": "...", "box": [x,y,w,h], ...}]}}]}`;
+
+const LOOK_SYSTEM = `You are the same senior designer, now looking at the slides you placed, rendered exactly as the person will see
+them. Look at each picture carefully, as a human reviewer would, and check: text over text or over a busy picture,
+text that is too small or unreadable (contrast), elements touching each other or the edges, unbalanced empty space,
+a picture that does not show what the slide is about, a slide that looks generic or AI-made, the same structure as
+the slide before. Compare with the human reference you based the slide on.
+
+For each slide say in one or two short sentences, in the language asked for, what you see. If it is good, verdict
+"ok". If something is wrong, verdict "fix" and give the corrected "design" (same format as before: bg + els with
+boxes in fractions), still based on a human reference. Fix only what is wrong.
+
+Answer with JSON only: {"slides": [{"i": <index>, "saw": "<what you see>", "verdict": "ok" | "fix", "design": {...} }]}`;
+
+const DESIGN_ROLES = new Set(['cover', 'closing', 'section', 'statement', 'points', 'imagetext', 'cards', 'comparison', 'stats', 'bignumber', 'quote', 'agenda', 'gallery']);
+export const designable = (role) => DESIGN_ROLES.has(role);
+const cleanDesign = (d) => {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.els)) return null;
+  const els = d.els.filter((e) => e && typeof e === 'object' && Array.isArray(e.box) && e.box.length === 4 && e.box.every((v) => Number.isFinite(+v))).slice(0, 12)
+    .map((e) => ({ r: str(e.r, 12), box: e.box.map((v) => Math.round(Math.max(0, Math.min(1, +v)) * 1000) / 1000), text: str(e.text, 400), bullets: list(e.bullets, 7, 160), want: str(e.want, 90), align: str(e.align, 8), fill: str(e.fill, 8), size: str(e.size, 3), color: str(e.color, 8), round: !!e.round }));
+  return els.length ? { bg: str(d.bg, 8) || 'bg', els } : null;
+};
+
+// req: { title, language, uiLanguage, learned, slides: [{ i, role, content, refs: [{ id, kind, els }] }] }
+export async function designDeck(cfg, req, { signal, browser = false } = {}) {
+  const user = `Deck: ${str(req.title, 160)}. Write "think" and "brief" in ${str(req.uiLanguage, 30) || 'English'}; slide text stays in ${str(req.language, 30) || 'its own language'}.
+What ${req.learned?.from_slides || 'the'} human slides taught you (medians, fractions of the slide): ${JSON.stringify(req.learned || {})}
+
+Slides to design (content + human references):
+${JSON.stringify(req.slides)}`;
+  const out = await complete(cfg, { system: DESIGN_SYSTEM, user, signal, browser, maxTokens: 16000 });
+  const j = extractJson(out.text);
+  const slides = (Array.isArray(j.slides) ? j.slides : []).map((x) => ({ i: x.i | 0, ref: str(x.ref, 40), think: str(x.think, 700), design: cleanDesign(x.design) })).filter((x) => x.design);
+  return { brief: str(j.brief, 500), slides, model: out.model };
+}
+
+// req: { uiLanguage, slides: [{ i, ref, design, image: 'data:image/jpeg;base64,...' }] }
+export async function lookDeck(cfg, req, { signal, browser = false } = {}) {
+  const content = [{ type: 'text', text: `Write "saw" in ${str(req.uiLanguage, 30) || 'English'}. The slides, each with its current design and its human reference:` }];
+  for (const s of req.slides.slice(0, 14)) {
+    const m = String(s.image || '').match(/^data:(image\/(?:jpeg|png));base64,(.+)$/);
+    if (!m) continue;
+    content.push({ type: 'text', text: `Slide i=${s.i | 0} (reference ${str(s.ref, 40)}; design ${JSON.stringify(s.design)}):` });
+    content.push({ type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } });
+  }
+  const out = await complete(cfg, { system: LOOK_SYSTEM, user: content, signal, browser, maxTokens: 12000 });
+  const j = extractJson(out.text);
+  return { slides: (Array.isArray(j.slides) ? j.slides : []).map((x) => ({ i: x.i | 0, saw: str(x.saw, 400), verdict: x.verdict === 'fix' ? 'fix' : 'ok', design: x.verdict === 'fix' ? cleanDesign(x.design) : null })), model: out.model };
 }
